@@ -1,0 +1,11 @@
+# The harnesses pin sha256 digests of the shipped files, so line endings are part
+# of the contract. Everything text is stored and checked out with LF.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.xlsx binary
+*.xls binary
+*.pdf binary
+*.csv text eol=lf

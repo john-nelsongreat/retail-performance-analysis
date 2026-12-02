@@ -1,0 +1,63 @@
+{
+ "generated_at": "2026-12-01T22:46:29Z",
+ "source": "data/raw_transactions.csv",
+ "source_sha16": "e515a6ed9e3d84c3",
+ "output": "data/cleaned_transactions.csv",
+ "output_sha16": "cc89005f971e5ab5",
+ "raw_rows": 50382,
+ "cleaned_rows": 50140,
+ "rejected_rows": 242,
+ "reject_reasons": {
+  "missing_location": 55,
+  "missing_channel": 40,
+  "duplicate_row": 40,
+  "negative_quantity": 25,
+  "missing_quantity": 18,
+  "missing_unit_price": 12,
+  "zero_unit_price": 10,
+  "missing_unit_cost": 10,
+  "missing_product": 8,
+  "zero_quantity": 8,
+  "unparseable_date": 6,
+  "date_out_of_period": 4,
+  "implausible_unit_price": 3,
+  "missing_transaction_date": 3
+ },
+ "repairs": {
+  "R5 date text re-written as ISO-8601": 240,
+  "R2 category mapped to the controlled vocabulary": 175,
+  "R4 channel mapped to the controlled vocabulary": 170,
+  "R6 numeric written as text parsed back to a number": 146,
+  "R3 outlet mapped to the register": 140,
+  "R10 transaction ID re-emitted as TXN-#####": 110,
+  "R9 revenue recomputed: the stored figure disagreed with quantity x unit price": 95,
+  "R1/R13 whitespace trimmed or collapsed": 85,
+  "R9 profit recomputed: the stored figure disagreed with revenue less cost": 70
+ },
+ "flags": {
+  "R12 negative-margin line retained as clearance trading": 18
+ },
+ "vocabulary_before": {
+  "category": 30,
+  "location": 20,
+  "city": 4,
+  "channel": 21,
+  "product": 44
+ },
+ "vocabulary_after": {
+  "category": 7,
+  "location": 5,
+  "city": 4,
+  "channel": 5,
+  "product": 44
+ },
+ "day_first_dates": 66,
+ "day_first_proved": 40,
+ "period_start": "2025-12-01",
+ "period_end": "2026-11-30",
+ "implausible_multiple": 20.0,
+ "raw_revenue_as_stored": 391849576.33,
+ "cleaned_revenue": 340633736.13,
+ "cleaned_cost": 287998081.83,
+ "cleaned_profit": 52635654.3
+}

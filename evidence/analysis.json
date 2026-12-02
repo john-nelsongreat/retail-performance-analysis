@@ -1,0 +1,1824 @@
+{
+ "meta": {
+  "generated_at": "2026-12-02T00:52:54Z",
+  "source": "data/cleaned_transactions.csv",
+  "source_sha16": "cc89005f971e5ab5",
+  "period_start": "2025-12-01",
+  "period_end": "2026-11-30",
+  "business": "Savannah Mart",
+  "synthetic": true,
+  "rows": 50140
+ },
+ "totals": {
+  "transactions": 50140,
+  "units": 90795,
+  "revenue": 340633736.13,
+  "cost": 287998081.83,
+  "profit": 52635654.3,
+  "margin_pct": 15.45,
+  "avg_basket": 6793.65,
+  "avg_items": 1.81,
+  "revenue_total": 340633736.13,
+  "distinct_products": 44,
+  "distinct_outlets": 5,
+  "distinct_cities": 4,
+  "sales_days": 365,
+  "transactions_per_trading_day": 137.4
+ },
+ "monthly": [
+  {
+   "transactions": 5522,
+   "units": 10085,
+   "revenue": 34520900.0,
+   "cost": 29552820.0,
+   "profit": 4968080.0,
+   "margin_pct": 14.39,
+   "avg_basket": 6251.52,
+   "avg_items": 1.83,
+   "revenue_share_pct": 10.13,
+   "month": "2025-12",
+   "label": "Dec 2025",
+   "at_opening_prices": 34520900.0
+  },
+  {
+   "transactions": 3766,
+   "units": 6927,
+   "revenue": 24265844.57,
+   "cost": 20764197.68,
+   "profit": 3501646.89,
+   "margin_pct": 14.43,
+   "avg_basket": 6443.4,
+   "avg_items": 1.84,
+   "revenue_share_pct": 7.12,
+   "month": "2026-01",
+   "label": "Jan 2026",
+   "at_opening_prices": 23862000.0
+  },
+  {
+   "transactions": 3642,
+   "units": 6661,
+   "revenue": 23421420.0,
+   "cost": 19907531.55,
+   "profit": 3513888.45,
+   "margin_pct": 15.0,
+   "avg_basket": 6430.92,
+   "avg_items": 1.83,
+   "revenue_share_pct": 6.88,
+   "month": "2026-02",
+   "label": "Feb 2026",
+   "at_opening_prices": 22661650.0
+  },
+  {
+   "transactions": 4129,
+   "units": 7519,
+   "revenue": 26807535.23,
+   "cost": 22774171.99,
+   "profit": 4033363.24,
+   "margin_pct": 15.05,
+   "avg_basket": 6492.5,
+   "avg_items": 1.82,
+   "revenue_share_pct": 7.87,
+   "month": "2026-03",
+   "label": "Mar 2026",
+   "at_opening_prices": 25479050.0
+  },
+  {
+   "transactions": 4027,
+   "units": 7251,
+   "revenue": 26125718.52,
+   "cost": 22152151.6,
+   "profit": 3973566.92,
+   "margin_pct": 15.21,
+   "avg_basket": 6487.64,
+   "avg_items": 1.8,
+   "revenue_share_pct": 7.67,
+   "month": "2026-04",
+   "label": "Apr 2026",
+   "at_opening_prices": 24428000.0
+  },
+  {
+   "transactions": 4119,
+   "units": 7329,
+   "revenue": 27800889.34,
+   "cost": 23555155.59,
+   "profit": 4245733.75,
+   "margin_pct": 15.27,
+   "avg_basket": 6749.43,
+   "avg_items": 1.78,
+   "revenue_share_pct": 8.16,
+   "month": "2026-05",
+   "label": "May 2026",
+   "at_opening_prices": 25566100.0
+  },
+  {
+   "transactions": 3907,
+   "units": 7001,
+   "revenue": 26758251.02,
+   "cost": 22687823.59,
+   "profit": 4070427.43,
+   "margin_pct": 15.21,
+   "avg_basket": 6848.8,
+   "avg_items": 1.79,
+   "revenue_share_pct": 7.86,
+   "month": "2026-06",
+   "label": "Jun 2026",
+   "at_opening_prices": 24185150.0
+  },
+  {
+   "transactions": 4096,
+   "units": 7287,
+   "revenue": 28578456.27,
+   "cost": 24134283.25,
+   "profit": 4444173.02,
+   "margin_pct": 15.55,
+   "avg_basket": 6977.16,
+   "avg_items": 1.78,
+   "revenue_share_pct": 8.39,
+   "month": "2026-07",
+   "label": "Jul 2026",
+   "at_opening_prices": 25417100.0
+  },
+  {
+   "transactions": 3878,
+   "units": 7050,
+   "revenue": 27746186.45,
+   "cost": 23458061.58,
+   "profit": 4288124.87,
+   "margin_pct": 15.45,
+   "avg_basket": 7154.77,
+   "avg_items": 1.82,
+   "revenue_share_pct": 8.15,
+   "month": "2026-08",
+   "label": "Aug 2026",
+   "at_opening_prices": 24231550.0
+  },
+  {
+   "transactions": 4397,
+   "units": 8034,
+   "revenue": 31316806.24,
+   "cost": 25923117.07,
+   "profit": 5393689.17,
+   "margin_pct": 17.22,
+   "avg_basket": 7122.31,
+   "avg_items": 1.83,
+   "revenue_share_pct": 9.19,
+   "month": "2026-09",
+   "label": "Sep 2026",
+   "at_opening_prices": 27426350.0
+  },
+  {
+   "transactions": 4301,
+   "units": 7855,
+   "revenue": 31074341.24,
+   "cost": 26086698.63,
+   "profit": 4987642.61,
+   "margin_pct": 16.05,
+   "avg_basket": 7224.91,
+   "avg_items": 1.83,
+   "revenue_share_pct": 9.12,
+   "month": "2026-10",
+   "label": "Oct 2026",
+   "at_opening_prices": 26320550.0
+  },
+  {
+   "transactions": 4356,
+   "units": 7796,
+   "revenue": 32217387.25,
+   "cost": 27002069.3,
+   "profit": 5215317.95,
+   "margin_pct": 16.19,
+   "avg_basket": 7396.09,
+   "avg_items": 1.79,
+   "revenue_share_pct": 9.46,
+   "month": "2026-11",
+   "label": "Nov 2026",
+   "at_opening_prices": 26850000.0
+  }
+ ],
+ "categories": [
+  {
+   "transactions": 10215,
+   "units": 19514,
+   "revenue": 90589924.5,
+   "cost": 79291738.88,
+   "profit": 11298185.62,
+   "margin_pct": 12.47,
+   "avg_basket": 8868.32,
+   "avg_items": 1.91,
+   "revenue_share_pct": 26.59,
+   "category": "Staples"
+  },
+  {
+   "transactions": 6975,
+   "units": 9631,
+   "revenue": 79737340.0,
+   "cost": 67012385.59,
+   "profit": 12724954.41,
+   "margin_pct": 15.96,
+   "avg_basket": 11431.88,
+   "avg_items": 1.38,
+   "revenue_share_pct": 23.41,
+   "category": "Home & Electrical"
+  },
+  {
+   "transactions": 6422,
+   "units": 11206,
+   "revenue": 75997279.34,
+   "cost": 63028042.32,
+   "profit": 12969237.02,
+   "margin_pct": 17.07,
+   "avg_basket": 11833.9,
+   "avg_items": 1.74,
+   "revenue_share_pct": 22.31,
+   "category": "Baby & Child"
+  },
+  {
+   "transactions": 9317,
+   "units": 16890,
+   "revenue": 42716486.39,
+   "cost": 36347255.07,
+   "profit": 6369231.32,
+   "margin_pct": 14.91,
+   "avg_basket": 4584.79,
+   "avg_items": 1.81,
+   "revenue_share_pct": 12.54,
+   "category": "Household Care"
+  },
+  {
+   "transactions": 6833,
+   "units": 12779,
+   "revenue": 23463560.62,
+   "cost": 18914781.12,
+   "profit": 4548779.5,
+   "margin_pct": 19.39,
+   "avg_basket": 3433.86,
+   "avg_items": 1.87,
+   "revenue_share_pct": 6.89,
+   "category": "Personal Care"
+  },
+  {
+   "transactions": 4610,
+   "units": 9222,
+   "revenue": 15925110.27,
+   "cost": 13367824.76,
+   "profit": 2557285.51,
+   "margin_pct": 16.06,
+   "avg_basket": 3454.47,
+   "avg_items": 2.0,
+   "revenue_share_pct": 4.68,
+   "category": "Groceries"
+  },
+  {
+   "transactions": 5768,
+   "units": 11553,
+   "revenue": 12204035.01,
+   "cost": 10036054.09,
+   "profit": 2167980.92,
+   "margin_pct": 17.76,
+   "avg_basket": 2115.82,
+   "avg_items": 2.0,
+   "revenue_share_pct": 3.58,
+   "category": "Beverages"
+  }
+ ],
+ "outlets": [
+  {
+   "transactions": 12648,
+   "units": 22998,
+   "revenue": 86589075.06,
+   "cost": 73219902.4,
+   "profit": 13369172.66,
+   "margin_pct": 15.44,
+   "avg_basket": 6846.07,
+   "avg_items": 1.82,
+   "revenue_share_pct": 25.42,
+   "location": "Savannah Mart Ikeja Galleria"
+  },
+  {
+   "transactions": 10908,
+   "units": 19604,
+   "revenue": 74466392.88,
+   "cost": 62975856.03,
+   "profit": 11490536.85,
+   "margin_pct": 15.43,
+   "avg_basket": 6826.77,
+   "avg_items": 1.8,
+   "revenue_share_pct": 21.86,
+   "location": "Savannah Mart Lekki Phase 1"
+  },
+  {
+   "transactions": 10088,
+   "units": 18470,
+   "revenue": 69017588.22,
+   "cost": 58364996.08,
+   "profit": 10652592.14,
+   "margin_pct": 15.43,
+   "avg_basket": 6841.55,
+   "avg_items": 1.83,
+   "revenue_share_pct": 20.26,
+   "location": "Savannah Mart Wuse 2"
+  },
+  {
+   "transactions": 8631,
+   "units": 15569,
+   "revenue": 58342283.75,
+   "cost": 49324447.99,
+   "profit": 9017835.76,
+   "margin_pct": 15.46,
+   "avg_basket": 6759.62,
+   "avg_items": 1.8,
+   "revenue_share_pct": 17.13,
+   "location": "Savannah Mart GRA Port Harcourt"
+  },
+  {
+   "transactions": 7865,
+   "units": 14154,
+   "revenue": 52218396.22,
+   "cost": 44112879.33,
+   "profit": 8105516.89,
+   "margin_pct": 15.52,
+   "avg_basket": 6639.34,
+   "avg_items": 1.8,
+   "revenue_share_pct": 15.33,
+   "location": "Savannah Mart Ring Road Ibadan"
+  }
+ ],
+ "cities": [
+  {
+   "transactions": 23556,
+   "units": 42602,
+   "revenue": 161055467.94,
+   "cost": 136195758.43,
+   "profit": 24859709.51,
+   "margin_pct": 15.44,
+   "avg_basket": 6837.13,
+   "avg_items": 1.81,
+   "revenue_share_pct": 47.28,
+   "city": "Lagos"
+  },
+  {
+   "transactions": 10088,
+   "units": 18470,
+   "revenue": 69017588.22,
+   "cost": 58364996.08,
+   "profit": 10652592.14,
+   "margin_pct": 15.43,
+   "avg_basket": 6841.55,
+   "avg_items": 1.83,
+   "revenue_share_pct": 20.26,
+   "city": "Abuja"
+  },
+  {
+   "transactions": 8631,
+   "units": 15569,
+   "revenue": 58342283.75,
+   "cost": 49324447.99,
+   "profit": 9017835.76,
+   "margin_pct": 15.46,
+   "avg_basket": 6759.62,
+   "avg_items": 1.8,
+   "revenue_share_pct": 17.13,
+   "city": "Port Harcourt"
+  },
+  {
+   "transactions": 7865,
+   "units": 14154,
+   "revenue": 52218396.22,
+   "cost": 44112879.33,
+   "profit": 8105516.89,
+   "margin_pct": 15.52,
+   "avg_basket": 6639.34,
+   "avg_items": 1.8,
+   "revenue_share_pct": 15.33,
+   "city": "Ibadan"
+  }
+ ],
+ "channels": [
+  {
+   "transactions": 33297,
+   "units": 60660,
+   "revenue": 226842588.97,
+   "cost": 191871903.85,
+   "profit": 34970685.12,
+   "margin_pct": 15.42,
+   "avg_basket": 6812.7,
+   "avg_items": 1.82,
+   "revenue_share_pct": 66.59,
+   "channel": "In-store"
+  },
+  {
+   "transactions": 6482,
+   "units": 11480,
+   "revenue": 43481089.72,
+   "cost": 36734873.47,
+   "profit": 6746216.25,
+   "margin_pct": 15.52,
+   "avg_basket": 6707.97,
+   "avg_items": 1.77,
+   "revenue_share_pct": 12.76,
+   "channel": "WhatsApp"
+  },
+  {
+   "transactions": 5740,
+   "units": 10273,
+   "revenue": 39851307.44,
+   "cost": 33664198.02,
+   "profit": 6187109.42,
+   "margin_pct": 15.53,
+   "avg_basket": 6942.74,
+   "avg_items": 1.79,
+   "revenue_share_pct": 11.7,
+   "channel": "Online"
+  },
+  {
+   "transactions": 2578,
+   "units": 4705,
+   "revenue": 16921800.0,
+   "cost": 14303529.77,
+   "profit": 2618270.23,
+   "margin_pct": 15.47,
+   "avg_basket": 6563.93,
+   "avg_items": 1.83,
+   "revenue_share_pct": 4.97,
+   "channel": "Phone delivery"
+  },
+  {
+   "transactions": 2043,
+   "units": 3677,
+   "revenue": 13536950.0,
+   "cost": 11423576.72,
+   "profit": 2113373.28,
+   "margin_pct": 15.61,
+   "avg_basket": 6626.02,
+   "avg_items": 1.8,
+   "revenue_share_pct": 3.97,
+   "channel": "Marketplace"
+  }
+ ],
+ "products": [
+  {
+   "transactions": 1137,
+   "units": 1586,
+   "revenue": 32686319.34,
+   "cost": 28306229.17,
+   "profit": 4380090.17,
+   "margin_pct": 13.4,
+   "avg_basket": 28747.86,
+   "avg_items": 1.39,
+   "revenue_share_pct": 9.6,
+   "product": "Baby formula 900 g",
+   "category": "Baby & Child"
+  },
+  {
+   "transactions": 1207,
+   "units": 1701,
+   "revenue": 28905550.0,
+   "cost": 26993920.99,
+   "profit": 1911629.01,
+   "margin_pct": 6.61,
+   "avg_basket": 23948.26,
+   "avg_items": 1.41,
+   "revenue_share_pct": 8.49,
+   "product": "Gas cylinder refill 12.5 kg",
+   "category": "Home & Electrical"
+  },
+  {
+   "transactions": 1096,
+   "units": 1763,
+   "revenue": 24691350.0,
+   "cost": 21569872.14,
+   "profit": 3121477.86,
+   "margin_pct": 12.64,
+   "avg_basket": 22528.6,
+   "avg_items": 1.61,
+   "revenue_share_pct": 7.25,
+   "product": "Groundnut oil 5 L",
+   "category": "Staples"
+  },
+  {
+   "transactions": 1182,
+   "units": 2598,
+   "revenue": 22741100.0,
+   "cost": 20222451.34,
+   "profit": 2518648.66,
+   "margin_pct": 11.08,
+   "avg_basket": 19239.51,
+   "avg_items": 2.2,
+   "revenue_share_pct": 6.68,
+   "product": "Long-grain rice 5 kg",
+   "category": "Staples"
+  },
+  {
+   "transactions": 1131,
+   "units": 1131,
+   "revenue": 22088300.0,
+   "cost": 18044619.55,
+   "profit": 4043680.45,
+   "margin_pct": 18.31,
+   "avg_basket": 19529.89,
+   "avg_items": 1.0,
+   "revenue_share_pct": 6.48,
+   "product": "Rechargeable fan",
+   "category": "Home & Electrical"
+  },
+  {
+   "transactions": 994,
+   "units": 1418,
+   "revenue": 18767500.0,
+   "cost": 14602844.31,
+   "profit": 4164655.69,
+   "margin_pct": 22.19,
+   "avg_basket": 18880.78,
+   "avg_items": 1.43,
+   "revenue_share_pct": 5.51,
+   "product": "School bag",
+   "category": "Baby & Child"
+  },
+  {
+   "transactions": 1134,
+   "units": 1869,
+   "revenue": 18365200.0,
+   "cost": 15200418.65,
+   "profit": 3164781.35,
+   "margin_pct": 17.23,
+   "avg_basket": 16195.06,
+   "avg_items": 1.65,
+   "revenue_share_pct": 5.39,
+   "product": "Baby diaper pack",
+   "category": "Baby & Child"
+  },
+  {
+   "transactions": 1217,
+   "units": 1972,
+   "revenue": 15258526.5,
+   "cost": 13946255.88,
+   "profit": 1312270.62,
+   "margin_pct": 8.6,
+   "avg_basket": 12537.82,
+   "avg_items": 1.62,
+   "revenue_share_pct": 4.48,
+   "product": "Kerosene 5 L",
+   "category": "Household Care"
+  },
+  {
+   "transactions": 1152,
+   "units": 1152,
+   "revenue": 11420050.0,
+   "cost": 8725553.62,
+   "profit": 2694496.38,
+   "margin_pct": 23.59,
+   "avg_basket": 9913.24,
+   "avg_items": 1.0,
+   "revenue_share_pct": 3.35,
+   "product": "Cookware pot 24 cm",
+   "category": "Home & Electrical"
+  },
+  {
+   "transactions": 1146,
+   "units": 2067,
+   "revenue": 10582120.0,
+   "cost": 9161497.51,
+   "profit": 1420622.49,
+   "margin_pct": 13.42,
+   "avg_basket": 9233.96,
+   "avg_items": 1.8,
+   "revenue_share_pct": 3.11,
+   "product": "Semovita 2 kg",
+   "category": "Staples"
+  },
+  {
+   "transactions": 1190,
+   "units": 2205,
+   "revenue": 9475250.0,
+   "cost": 8219787.52,
+   "profit": 1255462.48,
+   "margin_pct": 13.25,
+   "avg_basket": 7962.39,
+   "avg_items": 1.85,
+   "revenue_share_pct": 2.78,
+   "product": "Powdered milk 400 g",
+   "category": "Staples"
+  },
+  {
+   "transactions": 1202,
+   "units": 1870,
+   "revenue": 8837090.0,
+   "cost": 6836308.98,
+   "profit": 2000781.02,
+   "margin_pct": 22.64,
+   "avg_basket": 7351.99,
+   "avg_items": 1.56,
+   "revenue_share_pct": 2.59,
+   "product": "Extension socket 6-way",
+   "category": "Home & Electrical"
+  },
+  {
+   "transactions": 1188,
+   "units": 2411,
+   "revenue": 8633350.0,
+   "cost": 7643531.56,
+   "profit": 989818.44,
+   "margin_pct": 11.47,
+   "avg_basket": 7267.13,
+   "avg_items": 2.03,
+   "revenue_share_pct": 2.53,
+   "product": "Garri (cassava flour) 5 kg",
+   "category": "Staples"
+  },
+  {
+   "transactions": 1110,
+   "units": 1930,
+   "revenue": 7742700.0,
+   "cost": 6758742.22,
+   "profit": 983957.78,
+   "margin_pct": 12.71,
+   "avg_basket": 6975.41,
+   "avg_items": 1.74,
+   "revenue_share_pct": 2.27,
+   "product": "Honey beans 2 kg",
+   "category": "Staples"
+  },
+  {
+   "transactions": 1155,
+   "units": 2463,
+   "revenue": 7318820.0,
+   "cost": 6268785.35,
+   "profit": 1050034.65,
+   "margin_pct": 14.35,
+   "avg_basket": 6336.64,
+   "avg_items": 2.13,
+   "revenue_share_pct": 2.15,
+   "product": "Instant noodles 5-pack",
+   "category": "Groceries"
+  },
+  {
+   "transactions": 1169,
+   "units": 2089,
+   "revenue": 5924680.0,
+   "cost": 4845312.53,
+   "profit": 1079367.47,
+   "margin_pct": 18.22,
+   "avg_basket": 5068.16,
+   "avg_items": 1.79,
+   "revenue_share_pct": 1.74,
+   "product": "Insecticide spray 300 ml",
+   "category": "Household Care"
+  },
+  {
+   "transactions": 1147,
+   "units": 1868,
+   "revenue": 5757260.0,
+   "cost": 4672033.57,
+   "profit": 1085226.43,
+   "margin_pct": 18.85,
+   "avg_basket": 5019.41,
+   "avg_items": 1.63,
+   "revenue_share_pct": 1.69,
+   "product": "Shampoo 200 ml",
+   "category": "Personal Care"
+  },
+  {
+   "transactions": 1147,
+   "units": 2257,
+   "revenue": 5670710.0,
+   "cost": 4705872.38,
+   "profit": 964837.62,
+   "margin_pct": 17.01,
+   "avg_basket": 4943.95,
+   "avg_items": 1.97,
+   "revenue_share_pct": 1.66,
+   "product": "Detergent powder 1 kg",
+   "category": "Household Care"
+  },
+  {
+   "transactions": 1131,
+   "units": 1966,
+   "revenue": 5638338.22,
+   "cost": 4503617.72,
+   "profit": 1134720.5,
+   "margin_pct": 20.13,
+   "avg_basket": 4985.27,
+   "avg_items": 1.74,
+   "revenue_share_pct": 1.66,
+   "product": "Body lotion 200 ml",
+   "category": "Personal Care"
+  },
+  {
+   "transactions": 1173,
+   "units": 2187,
+   "revenue": 5156882.59,
+   "cost": 4219608.12,
+   "profit": 937274.47,
+   "margin_pct": 18.18,
+   "avg_basket": 4396.32,
+   "avg_items": 1.86,
+   "revenue_share_pct": 1.51,
+   "product": "Sanitary pad pack",
+   "category": "Personal Care"
+  },
+  {
+   "transactions": 1072,
+   "units": 1882,
+   "revenue": 4811678.26,
+   "cost": 4007668.54,
+   "profit": 804009.72,
+   "margin_pct": 16.71,
+   "avg_basket": 4488.51,
+   "avg_items": 1.76,
+   "revenue_share_pct": 1.41,
+   "product": "Fruit juice 1 L",
+   "category": "Beverages"
+  },
+  {
+   "transactions": 1137,
+   "units": 2221,
+   "revenue": 4615243.65,
+   "cost": 3750150.29,
+   "profit": 865093.36,
+   "margin_pct": 18.74,
+   "avg_basket": 4059.14,
+   "avg_items": 1.95,
+   "revenue_share_pct": 1.35,
+   "product": "Toilet roll 4-pack",
+   "category": "Household Care"
+  },
+  {
+   "transactions": 1156,
+   "units": 1796,
+   "revenue": 4516110.0,
+   "cost": 3463084.91,
+   "profit": 1053025.09,
+   "margin_pct": 23.32,
+   "avg_basket": 3906.67,
+   "avg_items": 1.55,
+   "revenue_share_pct": 1.33,
+   "product": "Plastic bucket 20 L",
+   "category": "Home & Electrical"
+  },
+  {
+   "transactions": 1129,
+   "units": 1785,
+   "revenue": 4047440.0,
+   "cost": 3279085.28,
+   "profit": 768354.72,
+   "margin_pct": 18.98,
+   "avg_basket": 3584.98,
+   "avg_items": 1.58,
+   "revenue_share_pct": 1.19,
+   "product": "Air freshener 300 ml",
+   "category": "Household Care"
+  },
+  {
+   "transactions": 1184,
+   "units": 2117,
+   "revenue": 4012810.0,
+   "cost": 3221486.93,
+   "profit": 791323.07,
+   "margin_pct": 19.72,
+   "avg_basket": 3389.2,
+   "avg_items": 1.79,
+   "revenue_share_pct": 1.18,
+   "product": "Baby wipes 72s",
+   "category": "Baby & Child"
+  },
+  {
+   "transactions": 1127,
+   "units": 1981,
+   "revenue": 3970240.0,
+   "cost": 2948897.54,
+   "profit": 1021342.46,
+   "margin_pct": 25.72,
+   "avg_basket": 3522.84,
+   "avg_items": 1.76,
+   "revenue_share_pct": 1.17,
+   "product": "LED bulb 9 W",
+   "category": "Home & Electrical"
+  },
+  {
+   "transactions": 1144,
+   "units": 2284,
+   "revenue": 3900880.0,
+   "cost": 3134860.07,
+   "profit": 766019.93,
+   "margin_pct": 19.64,
+   "avg_basket": 3409.86,
+   "avg_items": 2.0,
+   "revenue_share_pct": 1.15,
+   "product": "Toothpaste 140 g",
+   "category": "Personal Care"
+  },
+  {
+   "transactions": 1055,
+   "units": 2065,
+   "revenue": 3730730.0,
+   "cost": 3172434.03,
+   "profit": 558295.97,
+   "margin_pct": 14.96,
+   "avg_basket": 3536.24,
+   "avg_items": 1.96,
+   "revenue_share_pct": 1.1,
+   "product": "Tomato paste 400 g",
+   "category": "Staples"
+  },
+  {
+   "transactions": 1119,
+   "units": 2205,
+   "revenue": 3447626.52,
+   "cost": 2870566.91,
+   "profit": 577059.61,
+   "margin_pct": 16.74,
+   "avg_basket": 3080.99,
+   "avg_items": 1.97,
+   "revenue_share_pct": 1.01,
+   "product": "Sardines 125 g",
+   "category": "Groceries"
+  },
+  {
+   "transactions": 1175,
+   "units": 2189,
+   "revenue": 3306070.0,
+   "cost": 2686860.64,
+   "profit": 619209.36,
+   "margin_pct": 18.73,
+   "avg_basket": 2813.68,
+   "avg_items": 1.86,
+   "revenue_share_pct": 0.97,
+   "product": "Dishwashing liquid 500 ml",
+   "category": "Household Care"
+  },
+  {
+   "transactions": 1164,
+   "units": 2294,
+   "revenue": 2956910.0,
+   "cost": 2387550.76,
+   "profit": 569359.24,
+   "margin_pct": 19.26,
+   "avg_basket": 2540.3,
+   "avg_items": 1.97,
+   "revenue_share_pct": 0.87,
+   "product": "Biscuit pack 200 g",
+   "category": "Groceries"
+  },
+  {
+   "transactions": 1130,
+   "units": 2197,
+   "revenue": 2739410.0,
+   "cost": 2215981.2,
+   "profit": 523428.8,
+   "margin_pct": 19.11,
+   "avg_basket": 2424.26,
+   "avg_items": 1.94,
+   "revenue_share_pct": 0.8,
+   "product": "Bleach 1 L",
+   "category": "Household Care"
+  },
+  {
+   "transactions": 1140,
+   "units": 2151,
+   "revenue": 2537720.0,
+   "cost": 2065843.99,
+   "profit": 471876.01,
+   "margin_pct": 18.59,
+   "avg_basket": 2226.07,
+   "avg_items": 1.89,
+   "revenue_share_pct": 0.74,
+   "product": "Energy drink 25 cl",
+   "category": "Beverages"
+  },
+  {
+   "transactions": 1120,
+   "units": 2370,
+   "revenue": 2206250.0,
+   "cost": 1898156.85,
+   "profit": 308093.15,
+   "margin_pct": 13.96,
+   "avg_basket": 1969.87,
+   "avg_items": 2.12,
+   "revenue_share_pct": 0.65,
+   "product": "Spaghetti 500 g",
+   "category": "Staples"
+  },
+  {
+   "transactions": 1172,
+   "units": 2260,
+   "revenue": 2201753.75,
+   "cost": 1840921.74,
+   "profit": 360832.01,
+   "margin_pct": 16.39,
+   "avg_basket": 1878.63,
+   "avg_items": 1.93,
+   "revenue_share_pct": 0.65,
+   "product": "Tin tomatoes 210 g",
+   "category": "Groceries"
+  },
+  {
+   "transactions": 1175,
+   "units": 2389,
+   "revenue": 2156937.25,
+   "cost": 1763953.31,
+   "profit": 392983.94,
+   "margin_pct": 18.22,
+   "avg_basket": 1835.69,
+   "avg_items": 2.03,
+   "revenue_share_pct": 0.63,
+   "product": "Malt drink 50 cl",
+   "category": "Beverages"
+  },
+  {
+   "transactions": 1073,
+   "units": 2312,
+   "revenue": 2097689.81,
+   "cost": 1684835.31,
+   "profit": 412854.5,
+   "margin_pct": 19.68,
+   "avg_basket": 1954.98,
+   "avg_items": 2.15,
+   "revenue_share_pct": 0.62,
+   "product": "Bath soap 90 g",
+   "category": "Personal Care"
+  },
+  {
+   "transactions": 1185,
+   "units": 2505,
+   "revenue": 1728770.0,
+   "cost": 1427974.12,
+   "profit": 300795.88,
+   "margin_pct": 17.4,
+   "avg_basket": 1458.88,
+   "avg_items": 2.11,
+   "revenue_share_pct": 0.51,
+   "product": "Soft drink PET 50 cl",
+   "category": "Beverages"
+  },
+  {
+   "transactions": 1028,
+   "units": 2182,
+   "revenue": 1627640.0,
+   "cost": 1291394.76,
+   "profit": 336245.24,
+   "margin_pct": 20.66,
+   "avg_basket": 1583.31,
+   "avg_items": 2.12,
+   "revenue_share_pct": 0.48,
+   "product": "Notebook A5 96-leaf",
+   "category": "Baby & Child"
+  },
+  {
+   "transactions": 1213,
+   "units": 2180,
+   "revenue": 1154406.24,
+   "cost": 917736.87,
+   "profit": 236669.37,
+   "margin_pct": 20.5,
+   "avg_basket": 951.7,
+   "avg_items": 1.8,
+   "revenue_share_pct": 0.34,
+   "product": "Matchbox 20s",
+   "category": "Household Care"
+  },
+  {
+   "transactions": 1196,
+   "units": 2626,
+   "revenue": 968929.5,
+   "cost": 770614.13,
+   "profit": 198315.37,
+   "margin_pct": 20.47,
+   "avg_basket": 810.14,
+   "avg_items": 2.2,
+   "revenue_share_pct": 0.28,
+   "product": "Bottled water 75 cl",
+   "category": "Beverages"
+  },
+  {
+   "transactions": 1165,
+   "units": 2162,
+   "revenue": 912510.0,
+   "cost": 699826.33,
+   "profit": 212683.67,
+   "margin_pct": 23.31,
+   "avg_basket": 783.27,
+   "avg_items": 1.86,
+   "revenue_share_pct": 0.27,
+   "product": "Razor blade 5s",
+   "category": "Personal Care"
+  },
+  {
+   "transactions": 1128,
+   "units": 2105,
+   "revenue": 787074.5,
+   "cost": 645265.71,
+   "profit": 141808.79,
+   "margin_pct": 18.02,
+   "avg_basket": 697.76,
+   "avg_items": 1.87,
+   "revenue_share_pct": 0.23,
+   "product": "Cooking salt 500 g",
+   "category": "Staples"
+  },
+  {
+   "transactions": 945,
+   "units": 2034,
+   "revenue": 537810.0,
+   "cost": 405668.5,
+   "profit": 132141.5,
+   "margin_pct": 24.57,
+   "avg_basket": 569.11,
+   "avg_items": 2.15,
+   "revenue_share_pct": 0.16,
+   "product": "Ballpoint pen",
+   "category": "Baby & Child"
+  }
+ ],
+ "weekday": [
+  {
+   "transactions": 6260,
+   "units": 11410,
+   "revenue": 43235857.25,
+   "cost": 36599729.21,
+   "profit": 6636128.04,
+   "margin_pct": 15.35,
+   "avg_basket": 6906.69,
+   "avg_items": 1.82,
+   "revenue_share_pct": 12.69,
+   "day": "Monday"
+  },
+  {
+   "transactions": 6366,
+   "units": 11508,
+   "revenue": 43273456.02,
+   "cost": 36576358.04,
+   "profit": 6697097.98,
+   "margin_pct": 15.48,
+   "avg_basket": 6797.59,
+   "avg_items": 1.81,
+   "revenue_share_pct": 12.7,
+   "day": "Tuesday"
+  },
+  {
+   "transactions": 6795,
+   "units": 12185,
+   "revenue": 45864606.54,
+   "cost": 38734620.4,
+   "profit": 7129986.14,
+   "margin_pct": 15.55,
+   "avg_basket": 6749.76,
+   "avg_items": 1.79,
+   "revenue_share_pct": 13.46,
+   "day": "Wednesday"
+  },
+  {
+   "transactions": 6917,
+   "units": 12742,
+   "revenue": 47065218.58,
+   "cost": 39755165.7,
+   "profit": 7310052.88,
+   "margin_pct": 15.53,
+   "avg_basket": 6804.28,
+   "avg_items": 1.84,
+   "revenue_share_pct": 13.82,
+   "day": "Thursday"
+  },
+  {
+   "transactions": 7323,
+   "units": 13284,
+   "revenue": 49777535.59,
+   "cost": 42139398.92,
+   "profit": 7638136.67,
+   "margin_pct": 15.34,
+   "avg_basket": 6797.42,
+   "avg_items": 1.81,
+   "revenue_share_pct": 14.61,
+   "day": "Friday"
+  },
+  {
+   "transactions": 8195,
+   "units": 14781,
+   "revenue": 54942205.7,
+   "cost": 46396379.59,
+   "profit": 8545826.11,
+   "margin_pct": 15.55,
+   "avg_basket": 6704.36,
+   "avg_items": 1.8,
+   "revenue_share_pct": 16.13,
+   "day": "Saturday"
+  },
+  {
+   "transactions": 8284,
+   "units": 14885,
+   "revenue": 56474856.45,
+   "cost": 47796429.97,
+   "profit": 8678426.48,
+   "margin_pct": 15.37,
+   "avg_basket": 6817.34,
+   "avg_items": 1.8,
+   "revenue_share_pct": 16.58,
+   "day": "Sunday"
+  }
+ ],
+ "weekend_vs_weekday": {
+  "weekend": {
+   "transactions": 16479,
+   "units": 29666,
+   "revenue": 111417062.15,
+   "cost": 94192809.56,
+   "profit": 17224252.59,
+   "margin_pct": 15.46,
+   "avg_basket": 6761.15,
+   "avg_items": 1.8,
+   "revenue_share_pct": 32.71
+  },
+  "weekday": {
+   "transactions": 33661,
+   "units": 61129,
+   "revenue": 229216673.98,
+   "cost": 193805272.27,
+   "profit": 35411401.71,
+   "margin_pct": 15.45,
+   "avg_basket": 6809.56,
+   "avg_items": 1.82,
+   "revenue_share_pct": 67.29
+  }
+ },
+ "decomposition": {
+  "first_month": "2025-12",
+  "last_month": "2026-11",
+  "actual_revenue_first": 34520900.0,
+  "actual_revenue_last": 32217387.25,
+  "at_opening_prices_first": 34520900.0,
+  "at_opening_prices_last": 26850000.0,
+  "total_growth": -2303512.75,
+  "price_effect": 5367387.25,
+  "volume_and_mix_effect": -7670900.0,
+  "price_effect_share_pct": -233.0
+ },
+ "price_movement": [
+  {
+   "product": "Gas cylinder refill 12.5 kg",
+   "category": "Home & Electrical",
+   "opening_median_price": 15200.0,
+   "closing_median_price": 19150.0,
+   "change_pct": 26.0,
+   "units": 1701
+  },
+  {
+   "product": "Kerosene 5 L",
+   "category": "Household Care",
+   "opening_median_price": 6950.0,
+   "closing_median_price": 8600.0,
+   "change_pct": 23.7,
+   "units": 1972
+  },
+  {
+   "product": "Groundnut oil 5 L",
+   "category": "Staples",
+   "opening_median_price": 12700.0,
+   "closing_median_price": 15550.0,
+   "change_pct": 22.4,
+   "units": 1763
+  },
+  {
+   "product": "Long-grain rice 5 kg",
+   "category": "Staples",
+   "opening_median_price": 7950.0,
+   "closing_median_price": 9700.0,
+   "change_pct": 22.0,
+   "units": 2598
+  },
+  {
+   "product": "Garri (cassava flour) 5 kg",
+   "category": "Staples",
+   "opening_median_price": 3270.0,
+   "closing_median_price": 3940.0,
+   "change_pct": 20.5,
+   "units": 2411
+  },
+  {
+   "product": "Semovita 2 kg",
+   "category": "Staples",
+   "opening_median_price": 4690.0,
+   "closing_median_price": 5600.0,
+   "change_pct": 19.4,
+   "units": 2067
+  },
+  {
+   "product": "Baby formula 900 g",
+   "category": "Baby & Child",
+   "opening_median_price": 18850.0,
+   "closing_median_price": 22350.0,
+   "change_pct": 18.6,
+   "units": 1586
+  },
+  {
+   "product": "Honey beans 2 kg",
+   "category": "Staples",
+   "opening_median_price": 3670.0,
+   "closing_median_price": 4350.0,
+   "change_pct": 18.5,
+   "units": 1930
+  },
+  {
+   "product": "Baby diaper pack",
+   "category": "Baby & Child",
+   "opening_median_price": 9050.0,
+   "closing_median_price": 10650.0,
+   "change_pct": 17.7,
+   "units": 1869
+  },
+  {
+   "product": "Powdered milk 400 g",
+   "category": "Staples",
+   "opening_median_price": 3970.0,
+   "closing_median_price": 4660.0,
+   "change_pct": 17.4,
+   "units": 2205
+  },
+  {
+   "product": "Toilet roll 4-pack",
+   "category": "Household Care",
+   "opening_median_price": 1930.0,
+   "closing_median_price": 2250.0,
+   "change_pct": 16.6,
+   "units": 2221
+  },
+  {
+   "product": "Spaghetti 500 g",
+   "category": "Staples",
+   "opening_median_price": 860.0,
+   "closing_median_price": 1000.0,
+   "change_pct": 16.3,
+   "units": 2370
+  },
+  {
+   "product": "Tomato paste 400 g",
+   "category": "Staples",
+   "opening_median_price": 1680.0,
+   "closing_median_price": 1950.0,
+   "change_pct": 16.1,
+   "units": 2065
+  },
+  {
+   "product": "Insecticide spray 300 ml",
+   "category": "Household Care",
+   "opening_median_price": 2640.0,
+   "closing_median_price": 3050.0,
+   "change_pct": 15.5,
+   "units": 2089
+  },
+  {
+   "product": "Detergent powder 1 kg",
+   "category": "Household Care",
+   "opening_median_price": 2340.0,
+   "closing_median_price": 2700.0,
+   "change_pct": 15.4,
+   "units": 2257
+  },
+  {
+   "product": "Instant noodles 5-pack",
+   "category": "Groceries",
+   "opening_median_price": 2790.0,
+   "closing_median_price": 3190.0,
+   "change_pct": 14.3,
+   "units": 2463
+  },
+  {
+   "product": "Tin tomatoes 210 g",
+   "category": "Groceries",
+   "opening_median_price": 910.0,
+   "closing_median_price": 1040.0,
+   "change_pct": 14.3,
+   "units": 2260
+  },
+  {
+   "product": "Baby wipes 72s",
+   "category": "Baby & Child",
+   "opening_median_price": 1780.0,
+   "closing_median_price": 2030.0,
+   "change_pct": 14.0,
+   "units": 2117
+  },
+  {
+   "product": "Bleach 1 L",
+   "category": "Household Care",
+   "opening_median_price": 1170.0,
+   "closing_median_price": 1330.0,
+   "change_pct": 13.7,
+   "units": 2197
+  },
+  {
+   "product": "Sardines 125 g",
+   "category": "Groceries",
+   "opening_median_price": 1470.0,
+   "closing_median_price": 1670.0,
+   "change_pct": 13.6,
+   "units": 2205
+  },
+  {
+   "product": "Dishwashing liquid 500 ml",
+   "category": "Household Care",
+   "opening_median_price": 1420.0,
+   "closing_median_price": 1610.0,
+   "change_pct": 13.4,
+   "units": 2189
+  },
+  {
+   "product": "Air freshener 300 ml",
+   "category": "Household Care",
+   "opening_median_price": 2130.0,
+   "closing_median_price": 2410.0,
+   "change_pct": 13.1,
+   "units": 1785
+  },
+  {
+   "product": "Energy drink 25 cl",
+   "category": "Beverages",
+   "opening_median_price": 1110.0,
+   "closing_median_price": 1250.0,
+   "change_pct": 12.6,
+   "units": 2151
+  },
+  {
+   "product": "Biscuit pack 200 g",
+   "category": "Groceries",
+   "opening_median_price": 1220.0,
+   "closing_median_price": 1370.0,
+   "change_pct": 12.3,
+   "units": 2294
+  },
+  {
+   "product": "Sanitary pad pack",
+   "category": "Personal Care",
+   "opening_median_price": 2230.0,
+   "closing_median_price": 2500.0,
+   "change_pct": 12.1,
+   "units": 2187
+  },
+  {
+   "product": "Bath soap 90 g",
+   "category": "Personal Care",
+   "opening_median_price": 860.0,
+   "closing_median_price": 960.0,
+   "change_pct": 11.6,
+   "units": 2312
+  },
+  {
+   "product": "Bottled water 75 cl",
+   "category": "Beverages",
+   "opening_median_price": 350.0,
+   "closing_median_price": 390.0,
+   "change_pct": 11.4,
+   "units": 2626
+  },
+  {
+   "product": "Cooking salt 500 g",
+   "category": "Staples",
+   "opening_median_price": 350.0,
+   "closing_median_price": 390.0,
+   "change_pct": 11.4,
+   "units": 2105
+  },
+  {
+   "product": "Fruit juice 1 L",
+   "category": "Beverages",
+   "opening_median_price": 2430.0,
+   "closing_median_price": 2700.0,
+   "change_pct": 11.1,
+   "units": 1882
+  },
+  {
+   "product": "Toothpaste 140 g",
+   "category": "Personal Care",
+   "opening_median_price": 1620.0,
+   "closing_median_price": 1800.0,
+   "change_pct": 11.1,
+   "units": 2284
+  },
+  {
+   "product": "Shampoo 200 ml",
+   "category": "Personal Care",
+   "opening_median_price": 2930.0,
+   "closing_median_price": 3240.0,
+   "change_pct": 10.6,
+   "units": 1868
+  },
+  {
+   "product": "Soft drink PET 50 cl",
+   "category": "Beverages",
+   "opening_median_price": 660.0,
+   "closing_median_price": 730.0,
+   "change_pct": 10.6,
+   "units": 2505
+  },
+  {
+   "product": "Malt drink 50 cl",
+   "category": "Beverages",
+   "opening_median_price": 860.0,
+   "closing_median_price": 950.0,
+   "change_pct": 10.5,
+   "units": 2389
+  },
+  {
+   "product": "Body lotion 200 ml",
+   "category": "Personal Care",
+   "opening_median_price": 2730.0,
+   "closing_median_price": 3010.0,
+   "change_pct": 10.3,
+   "units": 1966
+  },
+  {
+   "product": "Matchbox 20s",
+   "category": "Household Care",
+   "opening_median_price": 500.0,
+   "closing_median_price": 550.0,
+   "change_pct": 10.0,
+   "units": 2180
+  },
+  {
+   "product": "Razor blade 5s",
+   "category": "Personal Care",
+   "opening_median_price": 400.0,
+   "closing_median_price": 440.0,
+   "change_pct": 10.0,
+   "units": 2162
+  },
+  {
+   "product": "LED bulb 9 W",
+   "category": "Home & Electrical",
+   "opening_median_price": 1920.0,
+   "closing_median_price": 2100.0,
+   "change_pct": 9.4,
+   "units": 1981
+  },
+  {
+   "product": "Rechargeable fan",
+   "category": "Home & Electrical",
+   "opening_median_price": 18700.0,
+   "closing_median_price": 20450.0,
+   "change_pct": 9.4,
+   "units": 1131
+  },
+  {
+   "product": "Extension socket 6-way",
+   "category": "Home & Electrical",
+   "opening_median_price": 4540.0,
+   "closing_median_price": 4920.0,
+   "change_pct": 8.4,
+   "units": 1870
+  },
+  {
+   "product": "Plastic bucket 20 L",
+   "category": "Home & Electrical",
+   "opening_median_price": 2420.0,
+   "closing_median_price": 2620.0,
+   "change_pct": 8.3,
+   "units": 1796
+  },
+  {
+   "product": "Ballpoint pen",
+   "category": "Baby & Child",
+   "opening_median_price": 250.0,
+   "closing_median_price": 270.0,
+   "change_pct": 8.0,
+   "units": 2034
+  },
+  {
+   "product": "Cookware pot 24 cm",
+   "category": "Home & Electrical",
+   "opening_median_price": 9600.0,
+   "closing_median_price": 10300.0,
+   "change_pct": 7.3,
+   "units": 1152
+  },
+  {
+   "product": "Notebook A5 96-leaf",
+   "category": "Baby & Child",
+   "opening_median_price": 710.0,
+   "closing_median_price": 760.0,
+   "change_pct": 7.0,
+   "units": 2182
+  },
+  {
+   "product": "School bag",
+   "category": "Baby & Child",
+   "opening_median_price": 12700.0,
+   "closing_median_price": 13450.0,
+   "change_pct": 5.9,
+   "units": 1418
+  }
+ ],
+ "channel_shift": {
+  "first_half": {
+   "revenue": 162942307.66,
+   "by_channel": {
+    "In-store": {
+     "revenue": 113698116.79,
+     "share_pct": 69.78
+    },
+    "Marketplace": {
+     "revenue": 6379570.0,
+     "share_pct": 3.92
+    },
+    "Online": {
+     "revenue": 15303277.6,
+     "share_pct": 9.39
+    },
+    "Phone delivery": {
+     "revenue": 9092070.0,
+     "share_pct": 5.58
+    },
+    "WhatsApp": {
+     "revenue": 18469273.27,
+     "share_pct": 11.33
+    }
+   },
+   "digital_share_pct": 24.64
+  },
+  "second_half": {
+   "revenue": 177691428.47,
+   "by_channel": {
+    "In-store": {
+     "revenue": 113144472.18,
+     "share_pct": 63.67
+    },
+    "Marketplace": {
+     "revenue": 7157380.0,
+     "share_pct": 4.03
+    },
+    "Online": {
+     "revenue": 24548029.84,
+     "share_pct": 13.81
+    },
+    "Phone delivery": {
+     "revenue": 7829730.0,
+     "share_pct": 4.41
+    },
+    "WhatsApp": {
+     "revenue": 25011816.45,
+     "share_pct": 14.08
+    }
+   },
+   "digital_share_pct": 31.92
+  }
+ },
+ "concentration": {
+  "products_sold": 44,
+  "top_10_revenue_share_pct": 60.33,
+  "top_10": [
+   {
+    "product": "Baby formula 900 g",
+    "category": "Baby & Child",
+    "revenue": 32686319.34,
+    "profit": 4380090.17,
+    "margin_pct": 13.4,
+    "units": 1586,
+    "revenue_share_pct": 9.6
+   },
+   {
+    "product": "Gas cylinder refill 12.5 kg",
+    "category": "Home & Electrical",
+    "revenue": 28905550.0,
+    "profit": 1911629.01,
+    "margin_pct": 6.61,
+    "units": 1701,
+    "revenue_share_pct": 8.49
+   },
+   {
+    "product": "Groundnut oil 5 L",
+    "category": "Staples",
+    "revenue": 24691350.0,
+    "profit": 3121477.86,
+    "margin_pct": 12.64,
+    "units": 1763,
+    "revenue_share_pct": 7.25
+   },
+   {
+    "product": "Long-grain rice 5 kg",
+    "category": "Staples",
+    "revenue": 22741100.0,
+    "profit": 2518648.66,
+    "margin_pct": 11.08,
+    "units": 2598,
+    "revenue_share_pct": 6.68
+   },
+   {
+    "product": "Rechargeable fan",
+    "category": "Home & Electrical",
+    "revenue": 22088300.0,
+    "profit": 4043680.45,
+    "margin_pct": 18.31,
+    "units": 1131,
+    "revenue_share_pct": 6.48
+   },
+   {
+    "product": "School bag",
+    "category": "Baby & Child",
+    "revenue": 18767500.0,
+    "profit": 4164655.69,
+    "margin_pct": 22.19,
+    "units": 1418,
+    "revenue_share_pct": 5.51
+   },
+   {
+    "product": "Baby diaper pack",
+    "category": "Baby & Child",
+    "revenue": 18365200.0,
+    "profit": 3164781.35,
+    "margin_pct": 17.23,
+    "units": 1869,
+    "revenue_share_pct": 5.39
+   },
+   {
+    "product": "Kerosene 5 L",
+    "category": "Household Care",
+    "revenue": 15258526.5,
+    "profit": 1312270.62,
+    "margin_pct": 8.6,
+    "units": 1972,
+    "revenue_share_pct": 4.48
+   },
+   {
+    "product": "Cookware pot 24 cm",
+    "category": "Home & Electrical",
+    "revenue": 11420050.0,
+    "profit": 2694496.38,
+    "margin_pct": 23.59,
+    "units": 1152,
+    "revenue_share_pct": 3.35
+   },
+   {
+    "product": "Semovita 2 kg",
+    "category": "Staples",
+    "revenue": 10582120.0,
+    "profit": 1420622.49,
+    "margin_pct": 13.42,
+    "units": 2067,
+    "revenue_share_pct": 3.11
+   }
+  ],
+  "bottom_5_by_profit": [
+   {
+    "product": "Ballpoint pen",
+    "category": "Baby & Child",
+    "revenue": 537810.0,
+    "profit": 132141.5,
+    "margin_pct": 24.57,
+    "units": 2034
+   },
+   {
+    "product": "Cooking salt 500 g",
+    "category": "Staples",
+    "revenue": 787074.5,
+    "profit": 141808.79,
+    "margin_pct": 18.02,
+    "units": 2105
+   },
+   {
+    "product": "Bottled water 75 cl",
+    "category": "Beverages",
+    "revenue": 968929.5,
+    "profit": 198315.37,
+    "margin_pct": 20.47,
+    "units": 2626
+   },
+   {
+    "product": "Razor blade 5s",
+    "category": "Personal Care",
+    "revenue": 912510.0,
+    "profit": 212683.67,
+    "margin_pct": 23.31,
+    "units": 2162
+   },
+   {
+    "product": "Matchbox 20s",
+    "category": "Household Care",
+    "revenue": 1154406.24,
+    "profit": 236669.37,
+    "margin_pct": 20.5,
+    "units": 2180
+   }
+  ],
+  "loss_making_products": 0
+ },
+ "clearance": {
+  "lines": 18,
+  "units": 30,
+  "revenue": 60516.13,
+  "loss": -8252.18,
+  "categories": [
+   "Baby & Child",
+   "Beverages",
+   "Groceries",
+   "Household Care",
+   "Personal Care",
+   "Staples"
+  ],
+  "note": "Sold below cost on purpose. Retained by the cleaning rules and reported here so the margin figures are not quietly inflated."
+ },
+ "category_month_revenue": {
+  "Baby & Child": {
+   "2025-12": 5762450.0,
+   "2026-01": 4379260.0,
+   "2026-02": 4698650.0,
+   "2026-03": 5932140.0,
+   "2026-04": 5230330.0,
+   "2026-05": 5706419.34,
+   "2026-06": 5662230.0,
+   "2026-07": 6067080.0,
+   "2026-08": 5826340.0,
+   "2026-09": 11998180.0,
+   "2026-10": 6995940.0,
+   "2026-11": 7738260.0
+  },
+  "Beverages": {
+   "2025-12": 1385450.0,
+   "2026-01": 941458.26,
+   "2026-02": 912000.0,
+   "2026-03": 923140.0,
+   "2026-04": 995770.0,
+   "2026-05": 993990.0,
+   "2026-06": 952280.0,
+   "2026-07": 985370.0,
+   "2026-08": 1067170.0,
+   "2026-09": 912520.0,
+   "2026-10": 1071579.5,
+   "2026-11": 1063307.25
+  },
+  "Groceries": {
+   "2025-12": 1757900.0,
+   "2026-01": 1231620.0,
+   "2026-02": 1195630.0,
+   "2026-03": 1292905.23,
+   "2026-04": 1297518.52,
+   "2026-05": 1241390.0,
+   "2026-06": 1326526.52,
+   "2026-07": 1289770.0,
+   "2026-08": 1359060.0,
+   "2026-09": 1100080.0,
+   "2026-10": 1309120.0,
+   "2026-11": 1523590.0
+  },
+  "Home & Electrical": {
+   "2025-12": 8801100.0,
+   "2026-01": 5830540.0,
+   "2026-02": 5824770.0,
+   "2026-03": 6171810.0,
+   "2026-04": 6056470.0,
+   "2026-05": 7035100.0,
+   "2026-06": 6547940.0,
+   "2026-07": 7089320.0,
+   "2026-08": 6869330.0,
+   "2026-09": 5817870.0,
+   "2026-10": 6729220.0,
+   "2026-11": 6963870.0
+  },
+  "Household Care": {
+   "2025-12": 4616300.0,
+   "2026-01": 3003126.5,
+   "2026-02": 2987600.0,
+   "2026-03": 3283700.0,
+   "2026-04": 3492010.0,
+   "2026-05": 3394360.0,
+   "2026-06": 3336120.0,
+   "2026-07": 3604777.2,
+   "2026-08": 3541126.45,
+   "2026-09": 3442756.24,
+   "2026-10": 3892870.0,
+   "2026-11": 4121740.0
+  },
+  "Personal Care": {
+   "2025-12": 2493250.0,
+   "2026-01": 1642979.81,
+   "2026-02": 1645420.0,
+   "2026-03": 2002590.0,
+   "2026-04": 1822040.0,
+   "2026-05": 2040820.0,
+   "2026-06": 1733130.0,
+   "2026-07": 2071209.07,
+   "2026-08": 1802910.0,
+   "2026-09": 1721350.0,
+   "2026-10": 2261991.74,
+   "2026-11": 2225870.0
+  },
+  "Staples": {
+   "2025-12": 9704450.0,
+   "2026-01": 7236860.0,
+   "2026-02": 6157350.0,
+   "2026-03": 7201250.0,
+   "2026-04": 7231580.0,
+   "2026-05": 7388810.0,
+   "2026-06": 7200024.5,
+   "2026-07": 7470930.0,
+   "2026-08": 7280250.0,
+   "2026-09": 6324050.0,
+   "2026-10": 8813620.0,
+   "2026-11": 8580750.0
+  }
+ },
+ "best_month": {
+  "month": "2025-12",
+  "revenue": 34520900.0
+ },
+ "worst_month": {
+  "month": "2026-02",
+  "revenue": 23421420.0
+ }
+}

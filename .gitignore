@@ -1,0 +1,25 @@
+# Generated captures: tools/shots_workbook.py rebuilds shots/ from the PDF export
+shots/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Scratch, local profiles and exports
+tmp/
+.tmp/
+lo-profile*/
+.venv/
+venv/
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Committed on purpose: data/, analysis/, workbook/, docs/images/ and the
+# evidence/ logs behind every figure on the README.

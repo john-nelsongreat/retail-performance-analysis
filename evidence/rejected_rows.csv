@@ -1,0 +1,243 @@
+transaction_id,transaction_date,product,category,quantity,unit_price,unit_cost,revenue,cost,profit,location,city,channel,reject_reason
+TXN-53467,2026-10-14,Air freshener 300 ml,Household Care,1,0.00,1937.91,0.00,1937.91,472.09,Savannah Mart Ikeja Galleria,Lagos,In-store,zero_unit_price
+TXN-52441,2026-10-06,Shampoo 200 ml,Personal Care,1,3240.00,2603.09,3240.00,2603.09,636.91,Savannah Mart Ring Road Ibadan,Ibadan,,missing_channel
+TXN-52239,2026-10-05,Groundnut oil 5 L,Staples,1,0.00,13479.43,0.00,13479.43,2070.57,Savannah Mart Ikeja Galleria,Lagos,In-store,zero_unit_price
+TXN-14505,2025-12-26,Detergent powder 1 kg,Household Care,3,2300.00,1930.00,6900.00,5790.00,1110.00,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-11997,2025-12-12,Cookware pot 24 cm,Home & Electrical,1,9500.00,7300.00,9500.00,7300.00,2200.00,,Lagos,In-store,missing_location
+TXN-29648,2026-04-19,Toilet roll 4-pack,Household Care,1,2030.00,,2030.00,1655.73,374.27,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_unit_cost
+TXN-37554,2026-06-18,Toilet roll 4-pack,Household Care,7,,1705.77,14700.00,11940.39,2759.61,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_unit_price
+TXN-22902,2026-02-28,Fruit juice 1 L,Beverages,2,,2054.46,4920.00,4108.92,811.08,Savannah Mart Lekki Phase 1,Lagos,Online,missing_unit_price
+TXN-33670,2026-05-19,,Personal Care,1,420.00,322.60,420.00,322.60,97.40,Savannah Mart GRA Port Harcourt,Port Harcourt,Online,missing_product
+TXN-14012,2025-12-23,Fruit juice 1 L,Beverages,3,2400.00,2010.00,7200.00,6030.00,1170.00,Savannah Mart Wuse 2,Abuja,In-store,duplicate_row
+TXN-16436,2026-01-08,Baby wipes 72s,Baby & Child,1,1780.00,1438.46,1780.00,1438.46,341.54,Savannah Mart Ikeja Galleria,Lagos,Online,duplicate_row
+TXN-16357,2026-01-07,Baby formula 900 g,Baby & Child,0,18850.00,16475.40,0.00,0.00,0.00,Savannah Mart Wuse 2,Abuja,In-store,zero_quantity
+TXN-59950,2026-11-28,,Baby & Child,1,13650.00,10581.57,13650.00,10581.57,3068.43,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_product
+TXN-46231,2026-08-23,Long-grain rice 5 kg,Staples,,9300.00,8195.63,9300.00,8195.63,1104.37,Savannah Mart Wuse 2,Abuja,In-store,missing_quantity
+TXN-36088,2026-06-07,LED bulb 9 W,Home & Electrical,1,0.00,1498.43,0.00,1498.43,521.57,Savannah Mart Lekki Phase 1,Lagos,Phone delivery,zero_unit_price
+TXN-17324,31/02/2026,Instant noodles 5-pack,Groceries,2,2790.00,2410.94,5580.00,4821.88,758.12,Savannah Mart Wuse 2,Abuja,In-store,unparseable_date
+TXN-46052,2026-08-22,Body lotion 200 ml,Personal Care,1,2950.00,,2950.00,2341.99,608.01,Savannah Mart Wuse 2,Abuja,In-store,missing_unit_cost
+TXN-42542,2026-07-26,LED bulb 9 W,Home & Electrical,5,2040.00,1511.91,10200.00,7559.55,2640.45,,Lagos,In-store,missing_location
+TXN-20208,2026-02-07,Dishwashing liquid 500 ml,Household Care,1,1440.00,1177.77,1440.00,1177.77,262.23,,Abuja,WhatsApp,missing_location
+TXN-23369,2026-03-04,Toilet roll 4-pack,Household Care,-2,2000.00,1631.26,-4000.00,-3262.52,-737.48,Savannah Mart Ikeja Galleria,Lagos,In-store,negative_quantity
+TXN-33382,2026-05-17,LED bulb 9 W,Home & Electrical,5,2000.00,1485.06,10000.00,7425.30,2574.70,,Abuja,In-store,missing_location
+TXN-38830,2026-06-27,Long-grain rice 5 kg,Staples,,8900.00,7892.86,8900.00,7892.86,1007.14,Savannah Mart Ring Road Ibadan,Ibadan,In-store,missing_quantity
+TXN-40589,2026-07-11,Soft drink PET 50 cl,Beverages,3,700.00,578.95,2100.00,1736.85,363.15,,Abuja,In-store,missing_location
+TXN-26643,2026-03-28,Instant noodles 5-pack,Groceries,2,2880.00,2474.03,5760.00,4948.06,811.94,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-50722,2026-09-24,Notebook A5 96-leaf,Baby & Child,-2,760.00,601.63,-1520.00,-1203.26,-316.74,Savannah Mart Ring Road Ibadan,Ibadan,Online,negative_quantity
+TXN-24933,2026-03-15,Energy drink 25 cl,Beverages,-4,1140.00,932.79,-4560.00,-3731.16,-828.84,Savannah Mart Lekki Phase 1,Lagos,In-store,negative_quantity
+TXN-51819,2026-10-02,Energy drink 25 cl,Beverages,1,1250.00,1014.02,1250.00,1014.02,235.98,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-36526,2026-06-10,Tin tomatoes 210 g,Groceries,,980.00,821.24,980.00,821.24,158.76,Savannah Mart Wuse 2,Abuja,WhatsApp,missing_quantity
+TXN-37557,2026-06-18,Notebook A5 96-leaf,Baby & Child,0,740.00,587.42,0.00,0.00,0.00,Savannah Mart Lekki Phase 1,Lagos,In-store,zero_quantity
+TXN-21524,2026-02-18,Baby formula 900 g,Baby & Child,2,0.00,16755.48,0.00,33510.96,4889.04,Savannah Mart Ikeja Galleria,Lagos,In-store,zero_unit_price
+TXN-14091,2025-12-23,Soft drink PET 50 cl,Beverages,-1,650.00,540.00,-650.00,-540.00,-110.00,Savannah Mart Ring Road Ibadan,Ibadan,In-store,negative_quantity
+TXN-15501,2025-12-31,Energy drink 25 cl,Beverages,1,,900.00,1100.00,900.00,200.00,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,missing_unit_price
+TXN-54998,2026-10-25,Kerosene 5 L,Household Care,2,8600.00,,17200.00,15691.56,1508.44,Savannah Mart Ikeja Galleria,Lagos,In-store,missing_unit_cost
+TXN-35830,2026-06-05,Toilet roll 4-pack,Household Care,1,2100.00,1705.77,2100.00,1705.77,394.23,Savannah Mart Wuse 2,Abuja,In-store,duplicate_row
+TXN-52243,2026-10-05,Semovita 2 kg,Staples,3,5600.00,4793.63,16800.00,14380.89,2419.11,Savannah Mart Ikeja Galleria,Lagos,,missing_channel
+TXN-13408,2025-12-20,Sardines 125 g,Groceries,1,1450.00,1220.00,1450.00,1220.00,230.00,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-11667,2025-12-10,Extension socket 6-way,Home & Electrical,3,4500.00,3500.00,13500.00,10500.00,3000.00,,Lagos,In-store,missing_location
+TXN-31028,2026-04-29,Notebook A5 96-leaf,Baby & Child,-6,730.00,578.14,-4380.00,-3468.84,-911.16,Savannah Mart Ring Road Ibadan,Ibadan,In-store,negative_quantity
+TXN-57976,2026-11-14,Air freshener 300 ml,Household Care,2,,1961.16,4900.00,3922.32,977.68,Savannah Mart Ring Road Ibadan,Ibadan,In-store,missing_unit_price
+TXN-43024,2026-07-29,,Household Care,1,2140.00,1731.36,2140.00,1731.36,408.64,Savannah Mart Ring Road Ibadan,Ibadan,In-store,missing_product
+TXN-31952,2026-05-06,Detergent powder 1 kg,Household Care,1,0.00,2068.94,0.00,2068.94,421.06,Savannah Mart Ring Road Ibadan,Ibadan,Phone delivery,zero_unit_price
+TXN-31945,2026-05-06,Kerosene 5 L,Household Care,-2,7650.00,7002.58,-15300.00,-14005.16,-1294.84,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,negative_quantity
+TXN-19035,2026-01-29,Baby formula 900 g,Baby & Child,2,18850.00,16475.40,37700.00,32950.80,4749.20,,Port Harcourt,Online,missing_location
+TXN-56031,2026-13-01,Soft drink PET 50 cl,Beverages,1,730.00,602.46,730.00,602.46,127.54,Savannah Mart Wuse 2,Abuja,In-store,unparseable_date
+TXN-39108,2026-06-29,Notebook A5 96-leaf,Baby & Child,-1,740.00,587.42,-740.00,-587.42,-152.58,Savannah Mart Ring Road Ibadan,Ibadan,In-store,negative_quantity
+TXN-59273,2026-11-23,Bleach 1 L,Household Care,2,1350.00,1083.51,2700.00,2167.02,532.98,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-30454,2026-04-25,Groundnut oil 5 L,Staples,1,13600.00,,13600.00,11899.18,1700.82,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_unit_cost
+TXN-19209,2026-01-31,Bath soap 90 g,Personal Care,,860.00,696.90,1720.00,1393.80,326.20,Savannah Mart Ikeja Galleria,Lagos,In-store,missing_quantity
+TXN-23623,2026-03-06,Sanitary pad pack,Personal Care,-1,2290.00,1880.72,-2290.00,-1880.72,-409.28,Savannah Mart Ikeja Galleria,Lagos,WhatsApp,negative_quantity
+TXN-20134,2026-02-07,Toilet roll 4-pack,Household Care,1,0.00,1607.15,0.00,1607.15,362.85,Savannah Mart Ikeja Galleria,Lagos,Marketplace,zero_unit_price
+TXN-16556,2026-01-09,Insecticide spray 300 ml,Household Care,1,2640.00,2180.10,2640.00,2180.10,459.90,Savannah Mart Ikeja Galleria,Lagos,,missing_channel
+TXN-55160,2026-10-25,Baby wipes 72s,Baby & Child,1,2030.00,1615.78,2030.00,1615.78,414.22,,Ibadan,WhatsApp,missing_location
+TXN-28102,2027-01-05,Soft drink PET 50 cl,Beverages,1,680.00,561.93,680.00,561.93,118.07,Savannah Mart Ikeja Galleria,Lagos,In-store,date_out_of_period
+TXN-24317,2026-03-11,Insecticide spray 300 ml,Household Care,4,2730.00,2241.57,10920.00,8966.28,1953.72,,Lagos,Online,missing_location
+TXN-38848,2026-06-28,Fruit juice 1 L,Beverages,-4,2580.00,2146.36,-10320.00,-8585.44,-1734.56,Savannah Mart Ikeja Galleria,Lagos,In-store,negative_quantity
+TXN-35552,2026-06-03,Biscuit pack 200 g,Groceries,1,1300.00,1046.49,1300.00,1046.49,253.51,,Lagos,In-store,missing_location
+TXN-29870,2026-04-21,Air freshener 300 ml,Household Care,1,,1804.06,2220.00,1804.06,415.94,Savannah Mart Ikeja Galleria,Lagos,In-store,missing_unit_price
+TXN-49811,2026-09-18,School bag,Baby & Child,1,13450.00,10434.97,13450.00,10434.97,3015.03,,Port Harcourt,In-store,missing_location
+TXN-59232,2026-11-23,Toothpaste 140 g,Personal Care,1,1820.00,1450.37,1820.00,1450.37,369.63,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-53516,2026-10-14,Ballpoint pen,Baby & Child,1,270.00,203.73,270.00,203.73,66.27,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-17789,2026-01-18,Cookware pot 24 cm,Home & Electrical,1,9600.00,7351.10,9600.00,7351.10,2248.90,,Ibadan,In-store,missing_location
+TXN-18613,2026-01-25,Sanitary pad pack,Personal Care,4,2230.00,1840.02,8920.00,7360.08,1559.92,,Abuja,Phone delivery,missing_location
+TXN-47656,2026-09-04,Notebook A5 96-leaf,Baby & Child,2,760.00,601.63,1520.00,1203.26,316.74,,Lagos,In-store,missing_location
+TXN-41815,2026-07-20,Malt drink 50 cl,Beverages,1,920.00,750.49,920.00,750.49,169.51,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-59775,2026-11-27,Long-grain rice 5 kg,Staples,,9900.00,8671.72,9900.00,8671.72,1228.28,Savannah Mart Ikeja Galleria,Lagos,In-store,missing_quantity
+TXN-46841,2026-08-28,Sardines 125 g,Groceries,-1,1620.00,1342.16,-1620.00,-1342.16,-277.84,Savannah Mart Ring Road Ibadan,Ibadan,In-store,negative_quantity
+TXN-17067,2026-01-13,Detergent powder 1 kg,Household Care,1,2340.00,1957.02,2340.00,1957.02,382.98,,Lagos,Online,missing_location
+TXN-31896,2026-05-06,Garri (cassava flour) 5 kg,Staples,2,3550.00,3148.70,7100.00,6297.40,802.60,Savannah Mart Wuse 2,Abuja,In-store,duplicate_row
+TXN-50272,2026-09-21,Ballpoint pen,Baby & Child,,270.00,202.31,540.00,404.62,135.38,Savannah Mart Ring Road Ibadan,Ibadan,In-store,missing_quantity
+TXN-50104,2026-09-20,Cooking salt 500 g,Staples,1,390.00,317.17,390.00,317.17,72.83,,Port Harcourt,In-store,missing_location
+TXN-13197,2025-12-19,Garri (cassava flour) 5 kg,Staples,1,3200.00,2880.00,3200.00,2880.00,320.00,,Lagos,In-store,missing_location
+TXN-19169,2026-01-30,Bath soap 90 g,Personal Care,3,860.00,696.90,2580.00,2090.70,489.30,Savannah Mart GRA Port Harcourt,Port Harcourt,,missing_channel
+TXN-35806,2026-06-05,School bag,Baby & Child,1,13100.00,10218.87,13100.00,10218.87,2881.13,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-10350,2025-12-03,Air freshener 300 ml,Household Care,2,9999999.00,1720.00,19999998.00,3440.00,760.00,Savannah Mart Lekki Phase 1,Lagos,In-store,implausible_unit_price
+TXN-20677,2026-02-11,Toothpaste 140 g,Personal Care,1,1640.00,1326.13,1640.00,1326.13,313.87,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-47942,2026-09-05,School bag,Baby & Child,1,13450.00,10434.97,13450.00,10434.97,3015.03,,Port Harcourt,Marketplace,missing_location
+TXN-60083,2026-11-29,Rechargeable fan,Home & Electrical,1,20650.00,16774.38,20650.00,16774.38,3875.62,,Lagos,In-store,missing_location
+TXN-15286,2025-12-30,Semovita 2 kg,Staples,1,4600.00,4050.00,4600.00,4050.00,550.00,Savannah Mart Wuse 2,Abuja,In-store,duplicate_row
+TXN-43496,2026-08-02,Rechargeable fan,Home & Electrical,1,20050.00,16329.50,20050.00,16329.50,3720.50,Savannah Mart Ikeja Galleria,Lagos,,missing_channel
+TXN-55392,2026-10-27,Baby wipes 72s,Baby & Child,2,2030.00,1615.78,4060.00,3231.56,828.44,Savannah Mart GRA Port Harcourt,Port Harcourt,,missing_channel
+TXN-19475,2026-02-01,Gas cylinder refill 12.5 kg,Home & Electrical,1,15600.00,14603.69,15600.00,14603.69,996.31,,Ibadan,In-store,missing_location
+TXN-49566,2026-09-17,LED bulb 9 W,Home & Electrical,1,2080.00,1539.25,2080.00,1539.25,540.75,Savannah Mart Ikeja Galleria,Lagos,WhatsApp,duplicate_row
+TXN-26762,2026-03-29,Bath soap 90 g,Personal Care,-1,880.00,710.91,-880.00,-710.91,-169.09,Savannah Mart Ikeja Galleria,Lagos,In-store,negative_quantity
+TXN-30093,2026-04-22,Extension socket 6-way,Home & Electrical,-2,4660.00,3613.35,-9320.00,-7226.70,-2093.30,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,negative_quantity
+TXN-22675,2026-02-26,Kerosene 5 L,Household Care,2,7150.00,6540.81,14300.00,13081.62,1218.38,Savannah Mart Ring Road Ibadan,Ibadan,In-store,duplicate_row
+TXN-37448,2026-06-17,Air freshener 300 ml,Household Care,3,2280.00,1847.62,6840.00,5542.86,1297.14,Savannah Mart Wuse 2,Abuja,Online,duplicate_row
+TXN-39615,2026-07-04,Kerosene 5 L,Household Care,3,8050.00,7328.40,24150.00,21985.20,2164.80,,Lagos,In-store,missing_location
+TXN-44294,2026-08-08,Cookware pot 24 cm,Home & Electrical,1,10150.00,7718.96,10150.00,7718.96,2431.04,,Lagos,Phone delivery,missing_location
+TXN-41886,2026-07-21,Tomato paste 400 g,Staples,,1860.00,1575.98,3720.00,3151.96,568.04,Savannah Mart Ikeja Galleria,Lagos,In-store,missing_quantity
+TXN-46241,2026-08-23,LED bulb 9 W,Home & Electrical,0,2060.00,1525.52,0.00,0.00,0.00,Savannah Mart GRA Port Harcourt,Port Harcourt,Online,zero_quantity
+TXN-53047,2026-10-11,Soft drink PET 50 cl,Beverages,2,730.00,596.50,1460.00,1193.00,267.00,Savannah Mart Ikeja Galleria,Lagos,,missing_channel
+TXN-37099,2026-06-14,Spaghetti 500 g,Staples,0,930.00,804.38,0.00,0.00,0.00,Savannah Mart Ring Road Ibadan,Ibadan,In-store,zero_quantity
+TXN-43167,2026-07-31,Extension socket 6-way,Home & Electrical,2,4790.00,3700.77,9580.00,7401.54,2178.46,,Lagos,Online,missing_location
+TXN-60254,2026-11-30,Matchbox 20s,Household Care,1,560.00,441.43,560.00,441.43,118.57,,Lagos,Phone delivery,missing_location
+TXN-12491,2025-12-14,Semovita 2 kg,Staples,2,4600.00,4050.00,9200.00,8100.00,1100.00,Savannah Mart GRA Port Harcourt,Port Harcourt,Phone delivery,duplicate_row
+TXN-23312,2026-03-03,Dishwashing liquid 500 ml,Household Care,4,,1191.90,5840.00,4767.60,1072.40,Savannah Mart Wuse 2,Abuja,In-store,missing_unit_price
+TXN-17179,2026-01-14,Powdered milk 400 g,Staples,2,3970.00,3474.72,7940.00,6949.44,990.56,,Lagos,In-store,missing_location
+TXN-47312,2026-09-01,School bag,Baby & Child,,13450.00,10434.97,26900.00,20869.94,6030.06,Savannah Mart Wuse 2,Abuja,Online,missing_quantity
+TXN-37827,2026-06-20,Powdered milk 400 g,Staples,,4340.00,3761.74,8680.00,7523.48,1156.52,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_quantity
+TXN-36306,2026-06-08,Detergent powder 1 kg,Household Care,,2530.00,2097.90,2530.00,2097.90,432.10,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,missing_quantity
+TXN-16586,2026-01-09,Semovita 2 kg,Staples,1,4690.00,4118.85,4690.00,4118.85,571.15,,Lagos,In-store,missing_location
+TXN-23246,2026-03-03,Baby formula 900 g,Baby & Child,0,19550.00,17040.32,0.00,0.00,0.00,Savannah Mart Ikeja Galleria,Lagos,WhatsApp,zero_quantity
+TXN-57217,2026-11-09,Toothpaste 140 g,Personal Care,,1820.00,1450.37,3640.00,2900.74,739.26,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,missing_quantity
+TXN-14769,2025-12-27,Tin tomatoes 210 g,Groceries,6,0.00,760.00,0.00,4560.00,840.00,Savannah Mart Ring Road Ibadan,Ibadan,In-store,zero_unit_price
+TXN-47893,2026-09-05,Soft drink PET 50 cl,Beverages,2,720.00,590.59,1440.00,1181.18,258.82,,Abuja,Marketplace,missing_location
+TXN-38072,2026-06-21,Soft drink PET 50 cl,Beverages,,690.00,573.22,690.00,573.22,116.78,Savannah Mart Ring Road Ibadan,Ibadan,In-store,missing_quantity
+TXN-44273,2026-08-08,Honey beans 2 kg,Staples,-1,4190.00,3639.11,-4190.00,-3639.11,-550.89,Savannah Mart Ikeja Galleria,Lagos,Online,negative_quantity
+TXN-40650,2026-07-12,Biscuit pack 200 g,Groceries,6,1310.00,1058.00,7860.00,6348.00,1512.00,,Lagos,Phone delivery,missing_location
+TXN-43298,2026-07-31,,Household Care,1,8050.00,7328.40,8050.00,7328.40,721.60,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,missing_product
+TXN-39103,2026-06-29,Energy drink 25 cl,Beverages,1,1190.00,966.78,1190.00,966.78,223.22,Savannah Mart Ring Road Ibadan,Ibadan,Online,duplicate_row
+TXN-30222,2026-04-23,Air freshener 300 ml,Household Care,1,2220.00,1804.06,2220.00,1804.06,415.94,,Port Harcourt,In-store,missing_location
+TXN-37263,2026-06-16,Plastic bucket 20 L,Home & Electrical,2,2530.00,1940.60,5060.00,3881.20,1178.80,,Lagos,Marketplace,missing_location
+TXN-56970,2026-11-08,Bath soap 90 g,Personal Care,1,970.00,,970.00,769.81,200.19,Savannah Mart Ikeja Galleria,Lagos,In-store,missing_unit_cost
+TXN-25722,2026-03-21,Toothpaste 140 g,Personal Care,5,1660.00,1339.39,8300.00,6696.95,1603.05,,Lagos,WhatsApp,missing_location
+TXN-40508,2026-07-11,Tomato paste 400 g,Staples,1,1860.00,1575.98,1860.00,1575.98,284.02,Savannah Mart Ikeja Galleria,Lagos,,missing_channel
+TXN-35854,2026-06-05,Extension socket 6-way,Home & Electrical,1,4750.00,3671.40,4750.00,3671.40,1078.60,,Port Harcourt,In-store,missing_location
+TXN-53509,2026-10-14,Instant noodles 5-pack,Groceries,1,3190.00,2708.14,3190.00,2708.14,481.86,,Lagos,In-store,missing_location
+TXN-21612,2026-02-18,Baby diaper pack,Baby & Child,2,9200.00,7690.31,18400.00,15380.62,3019.38,,Port Harcourt,Online,missing_location
+TXN-51623,2027-01-05,Body lotion 200 ml,Personal Care,1,2980.00,2363.07,2980.00,2363.07,616.93,Savannah Mart Ring Road Ibadan,Ibadan,In-store,date_out_of_period
+TXN-50630,2026-09-24,Baby wipes 72s,Baby & Child,4,2000.00,1595.05,8000.00,6380.20,1619.80,Savannah Mart Wuse 2,Abuja,WhatsApp,duplicate_row
+TXN-47281,2026-09-01,Energy drink 25 cl,Beverages,2,1240.00,1002.00,2480.00,2004.00,476.00,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-11628,2025-12-10,Air freshener 300 ml,Household Care,3,2100.00,1720.00,6300.00,5160.00,1140.00,,Lagos,In-store,missing_location
+TXN-21676,2026-02-19,Soft drink PET 50 cl,Beverages,,660.00,550.85,660.00,550.85,109.15,Savannah Mart Ikeja Galleria,Lagos,Marketplace,missing_quantity
+TXN-36754,2026-06-12,Sardines 125 g,Groceries,1,1580.00,1310.52,1580.00,1310.52,269.48,,Abuja,In-store,missing_location
+TXN-34217,2026-05-23,Baby diaper pack,Baby & Child,0,9750.00,8065.38,0.00,0.00,0.00,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,zero_quantity
+TXN-13624,2025-12-21,Extension socket 6-way,Home & Electrical,,4500.00,3500.00,4500.00,3500.00,1000.00,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_quantity
+TXN-22854,2026-02-28,Honey beans 2 kg,Staples,1,3740.00,3289.04,3740.00,3289.04,450.96,,Lagos,In-store,missing_location
+TXN-47534,2026-09-03,Cookware pot 24 cm,Home & Electrical,1,10200.00,7772.99,10200.00,7772.99,2427.01,Savannah Mart Ikeja Galleria,Lagos,,missing_channel
+TXN-10491,2025-12-04,Fruit juice 1 L,Beverages,1,2400.00,2010.00,2400.00,2010.00,390.00,,Lagos,In-store,missing_location
+TXN-46970,2026-08-29,Bath soap 90 g,Personal Care,1,,747.17,940.00,747.17,192.83,Savannah Mart Ring Road Ibadan,Ibadan,In-store,missing_unit_price
+TXN-43768,2026-08-04,Tin tomatoes 210 g,Groceries,,1010.00,842.73,5050.00,4213.65,836.35,Savannah Mart Ikeja Galleria,Lagos,Online,missing_quantity
+TXN-47857,,Bottled water 75 cl,Beverages,1,380.00,303.51,380.00,303.51,76.49,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_transaction_date
+TXN-55590,2026-10-29,Malt drink 50 cl,Beverages,,950.00,773.24,950.00,773.24,176.76,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_quantity
+TXN-56521,2026-04-31,Cooking salt 500 g,Staples,5,400.00,323.54,2000.00,1617.70,382.30,Savannah Mart Ikeja Galleria,Lagos,In-store,unparseable_date
+TXN-49552,2026-09-16,Biscuit pack 200 g,Groceries,2,1350.00,1081.40,2700.00,2162.80,537.20,Savannah Mart Ring Road Ibadan,Ibadan,WhatsApp,duplicate_row
+TXN-52448,2026-10-06,,Personal Care,1,1800.00,1436.01,1800.00,1436.01,363.99,Savannah Mart Ring Road Ibadan,Ibadan,In-store,missing_product
+TXN-23875,2026-03-07,Kerosene 5 L,Household Care,3,7300.00,6691.24,21900.00,20073.72,1826.28,Savannah Mart GRA Port Harcourt,Port Harcourt,,missing_channel
+TXN-15299,2025-12-30,Fruit juice 1 L,Beverages,1,9999999.00,2010.00,9999999.00,2010.00,390.00,Savannah Mart Wuse 2,Abuja,In-store,implausible_unit_price
+TXN-35771,2026-06-05,Garri (cassava flour) 5 kg,Staples,1,3620.00,3205.38,3620.00,3205.38,414.62,,Lagos,In-store,missing_location
+TXN-40647,2026-07-12,Notebook A5 96-leaf,Baby & Child,1,750.00,592.12,750.00,592.12,157.88,,Lagos,WhatsApp,missing_location
+TXN-56417,2026-11-04,Insecticide spray 300 ml,Household Care,4,3100.00,2505.28,12400.00,10021.12,2378.88,Savannah Mart Lekki Phase 1,Lagos,In-store,duplicate_row
+TXN-56504,2026-11-04,Toilet roll 4-pack,Household Care,2,2290.00,1837.60,4580.00,3675.20,904.80,Savannah Mart Ring Road Ibadan,Ibadan,WhatsApp,duplicate_row
+TXN-48348,2026-09-08,Baby wipes 72s,Baby & Child,4,2000.00,,8000.00,6380.20,1619.80,Savannah Mart Lekki Phase 1,Lagos,Marketplace,missing_unit_cost
+TXN-25097,2026-03-16,Instant noodles 5-pack,Groceries,2,2880.00,2474.03,5760.00,4948.06,811.94,,Abuja,WhatsApp,missing_location
+TXN-23599,2026-03-05,Toilet roll 4-pack,Household Care,-1,2000.00,1631.26,-2000.00,-1631.26,-368.74,Savannah Mart Ring Road Ibadan,Ibadan,In-store,negative_quantity
+TXN-17253,2026-01-14,Cookware pot 24 cm,Home & Electrical,1,9600.00,7351.10,9600.00,7351.10,2248.90,Savannah Mart Ring Road Ibadan,Ibadan,,missing_channel
+TXN-22580,2026-02-26,Bleach 1 L,Household Care,1,1180.00,964.60,1180.00,964.60,215.40,Savannah Mart Ikeja Galleria,Lagos,In-store,duplicate_row
+TXN-38897,2019-06-01,Bleach 1 L,Household Care,2,1260.00,1015.74,2520.00,2031.48,488.52,Savannah Mart Lekki Phase 1,Lagos,In-store,date_out_of_period
+TXN-59082,2026-11-22,Kerosene 5 L,Household Care,-1,8850.00,8026.24,-8850.00,-8026.24,-823.76,Savannah Mart Lekki Phase 1,Lagos,In-store,negative_quantity
+TXN-52521,2026-10-07,Baby formula 900 g,Baby & Child,1,22350.00,19174.52,22350.00,19174.52,3175.48,,Abuja,Phone delivery,missing_location
+TXN-45119,2026-08-15,Long-grain rice 5 kg,Staples,4,9300.00,8195.63,37200.00,32782.52,4417.48,,Lagos,In-store,missing_location
+TXN-59621,2026-11-26,Bath soap 90 g,Personal Care,-2,970.00,769.81,-1940.00,-1539.62,-400.38,Savannah Mart Ikeja Galleria,Lagos,In-store,negative_quantity
+TXN-58276,2026-11-16,Matchbox 20s,Household Care,1,560.00,,560.00,441.43,118.57,Savannah Mart Wuse 2,Abuja,In-store,missing_unit_cost
+TXN-20581,2026-02-10,Baby formula 900 g,Baby & Child,2,9999999.00,16755.48,19999998.00,33510.96,4889.04,Savannah Mart Wuse 2,Abuja,Online,implausible_unit_price
+TXN-43662,2026-08-03,LED bulb 9 W,Home & Electrical,1,2060.00,1525.52,2060.00,1525.52,534.48,Savannah Mart Ikeja Galleria,Lagos,Phone delivery,duplicate_row
+TXN-17180,2026-01-14,Soft drink PET 50 cl,Beverages,-2,660.00,545.40,-1320.00,-1090.80,-229.20,Savannah Mart Lekki Phase 1,Lagos,In-store,negative_quantity
+TXN-54960,2026-10-24,Baby formula 900 g,Baby & Child,1,22350.00,19174.52,22350.00,19174.52,3175.48,Savannah Mart GRA Port Harcourt,Port Harcourt,WhatsApp,duplicate_row
+TXN-60255,2026-11-30,Semovita 2 kg,Staples,4,5700.00,4875.12,22800.00,19500.48,3299.52,,Lagos,WhatsApp,missing_location
+TXN-55305,2026-10-27,Toothpaste 140 g,Personal Care,,1800.00,1436.01,1800.00,1436.01,363.99,Savannah Mart Ikeja Galleria,Lagos,In-store,missing_quantity
+TXN-18650,,Sardines 125 g,Groceries,2,1470.00,1234.64,2940.00,2469.28,470.72,Savannah Mart Ring Road Ibadan,Ibadan,In-store,missing_transaction_date
+TXN-27828,2026-04-05,Gas cylinder refill 12.5 kg,Home & Electrical,2,16400.00,,32800.00,30686.00,2114.00,Savannah Mart Ring Road Ibadan,Ibadan,In-store,missing_unit_cost
+TXN-53944,2026-10-17,Biscuit pack 200 g,Groceries,6,1370.00,1093.30,8220.00,6559.80,1660.20,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-33427,2026-05-17,Sardines 125 g,Groceries,1,,1294.98,1550.00,1294.98,255.02,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,missing_unit_price
+TXN-39553,2026-07-03,Energy drink 25 cl,Beverages,2,1200.00,978.38,2400.00,1956.76,443.24,Savannah Mart Wuse 2,Abuja,In-store,duplicate_row
+TXN-45223,2026-08-16,Spaghetti 500 g,Staples,2,970.00,827.06,1940.00,1654.12,285.88,,Lagos,In-store,missing_location
+TXN-59323,2026-11-23,Bath soap 90 g,Personal Care,1,970.00,769.81,970.00,769.81,200.19,Savannah Mart Ring Road Ibadan,Ibadan,In-store,duplicate_row
+TXN-29012,2026-04-14,Long-grain rice 5 kg,Staples,2,8500.00,7601.26,17000.00,15202.52,1797.48,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,duplicate_row
+TXN-52904,2026-10-10,Ballpoint pen,Baby & Child,1,270.00,203.73,270.00,203.73,66.27,Savannah Mart Lekki Phase 1,Lagos,In-store,duplicate_row
+TXN-49343,2026-09-15,Tin tomatoes 210 g,Groceries,2,1030.00,853.69,2060.00,1707.38,352.62,Savannah Mart Wuse 2,Abuja,In-store,duplicate_row
+TXN-14612,2025-12-27,Gas cylinder refill 12.5 kg,Home & Electrical,2,14800.00,13900.00,29600.00,27800.00,1800.00,,Lagos,WhatsApp,missing_location
+TXN-33683,2026-05-19,LED bulb 9 W,Home & Electrical,2,2000.00,,4000.00,2970.12,1029.88,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,missing_unit_cost
+TXN-12905,2025-12-17,Razor blade 5s,Personal Care,1,400.00,310.00,400.00,310.00,90.00,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-22231,2026-02-23,Cooking salt 500 g,Staples,,360.00,295.83,720.00,591.66,128.34,Savannah Mart Ikeja Galleria,Lagos,In-store,missing_quantity
+TXN-26383,2026-03-26,Cooking salt 500 g,Staples,-1,360.00,298.79,-360.00,-298.79,-61.21,Savannah Mart GRA Port Harcourt,Port Harcourt,WhatsApp,negative_quantity
+TXN-29528,2026-04-18,Biscuit pack 200 g,Groceries,1,1260.00,1023.84,1260.00,1023.84,236.16,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-57288,2026-11-10,Honey beans 2 kg,Staples,2,0.00,3827.87,0.00,7655.74,1204.26,Savannah Mart Ikeja Galleria,Lagos,In-store,zero_unit_price
+TXN-33093,2026-05-15,Fruit juice 1 L,Beverages,2,2550.00,2123.01,5100.00,4246.02,853.98,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-59609,2026-11-26,Bleach 1 L,Household Care,1,1350.00,1083.51,1350.00,1083.51,266.49,Savannah Mart Ikeja Galleria,Lagos,,missing_channel
+TXN-19513,2026-02-02,Biscuit pack 200 g,Groceries,1,1230.00,1001.68,1230.00,1001.68,228.32,Savannah Mart Lekki Phase 1,Lagos,In-store,duplicate_row
+TXN-51221,2026-09-27,Instant noodles 5-pack,Groceries,5,3140.00,2673.39,15700.00,13366.95,2333.05,Savannah Mart Ring Road Ibadan,Ibadan,WhatsApp,duplicate_row
+TXN-44461,2026-08-09,Baby wipes 72s,Baby & Child,2,1970.00,1574.58,3940.00,3149.16,790.84,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-28023,2026-04-07,,Groceries,1,2920.00,2506.19,2920.00,2506.19,413.81,Savannah Mart Wuse 2,Abuja,Online,missing_product
+TXN-59492,,Cookware pot 24 cm,Home & Electrical,1,10350.00,7882.19,10350.00,7882.19,2467.81,Savannah Mart Ikeja Galleria,Lagos,In-store,missing_transaction_date
+TXN-53213,2026-10-12,Long-grain rice 5 kg,Staples,1,9700.00,8510.03,9700.00,8510.03,1189.97,Savannah Mart Ikeja Galleria,Lagos,In-store,duplicate_row
+TXN-49841,2026-04-31,Baby wipes 72s,Baby & Child,4,2000.00,1595.05,8000.00,6380.20,1619.80,Savannah Mart Ring Road Ibadan,Ibadan,In-store,unparseable_date
+TXN-51833,2026-10-02,Razor blade 5s,Personal Care,2,440.00,335.71,880.00,671.42,208.58,,Lagos,In-store,missing_location
+TXN-44058,2026-08-06,Fruit juice 1 L,Beverages,4,2640.00,2193.84,10560.00,8775.36,1784.64,Savannah Mart Wuse 2,Abuja,Online,duplicate_row
+TXN-58958,2026-11-21,Bleach 1 L,Household Care,2,1350.00,,2700.00,2167.02,532.98,Savannah Mart Wuse 2,Abuja,In-store,missing_unit_cost
+TXN-43432,2026-08-01,Tomato paste 400 g,Staples,1,1890.00,1599.62,1890.00,1599.62,290.38,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-25352,2026-03-18,Bottled water 75 cl,Beverages,1,360.00,287.63,360.00,287.63,72.37,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,duplicate_row
+TXN-30629,2026-04-26,Semovita 2 kg,Staples,-2,4980.00,4332.50,-9960.00,-8665.00,-1295.00,Savannah Mart Lekki Phase 1,Lagos,In-store,negative_quantity
+TXN-60062,2026-11-28,Bleach 1 L,Household Care,-1,1350.00,1083.51,-1350.00,-1083.51,-266.49,Savannah Mart Ring Road Ibadan,Ibadan,Online,negative_quantity
+TXN-24865,2026-03-15,Insecticide spray 300 ml,Household Care,1,2730.00,2241.57,2730.00,2241.57,488.43,Savannah Mart Ikeja Galleria,Lagos,In-store,duplicate_row
+TXN-49244,2026-09-14,Baby wipes 72s,Baby & Child,0,2000.00,1595.05,0.00,0.00,0.00,Savannah Mart Wuse 2,Abuja,In-store,zero_quantity
+TXN-41333,2026-07-17,Fruit juice 1 L,Beverages,1,2610.00,2169.97,2610.00,2169.97,440.03,Savannah Mart Ikeja Galleria,Lagos,In-store,duplicate_row
+TXN-59099,2026-11-22,Body lotion 200 ml,Personal Care,2,3050.00,2405.80,6100.00,4811.60,1288.40,Savannah Mart Lekki Phase 1,Lagos,In-store,duplicate_row
+TXN-10764,2025-12-05,Cooking salt 500 g,Staples,1,350.00,290.00,350.00,290.00,60.00,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-25964,2026-03-23,Bottled water 75 cl,Beverages,2,360.00,287.63,720.00,575.26,144.74,,Lagos,In-store,missing_location
+TXN-35480,2026-06-02,Dishwashing liquid 500 ml,Household Care,5,1520.00,1235.32,7600.00,6176.60,1423.40,Savannah Mart GRA Port Harcourt,Port Harcourt,,missing_channel
+TXN-29355,2026-13-01,Extension socket 6-way,Home & Electrical,1,4660.00,3613.35,4660.00,3613.35,1046.65,Savannah Mart Lekki Phase 1,Lagos,In-store,unparseable_date
+TXN-55284,2026-10-27,Air freshener 300 ml,Household Care,1,2410.00,1937.91,2410.00,1937.91,472.09,Savannah Mart Ikeja Galleria,Lagos,In-store,duplicate_row
+TXN-29502,2026-04-18,Baby formula 900 g,Baby & Child,2,,17330.01,39900.00,34660.02,5239.98,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_unit_price
+TXN-36364,2026-06-09,Cooking salt 500 g,Staples,5,380.00,307.84,1900.00,1539.20,360.80,,Lagos,WhatsApp,missing_location
+TXN-24701,2026-03-14,Plastic bucket 20 L,Home & Electrical,3,2470.00,1894.76,7410.00,5684.28,1725.72,,Lagos,In-store,missing_location
+TXN-25290,2026-03-18,Fruit juice 1 L,Beverages,-1,2490.00,2077.06,-2490.00,-2077.06,-412.94,Savannah Mart Lekki Phase 1,Lagos,In-store,negative_quantity
+TXN-10649,2025-12-04,Tin tomatoes 210 g,Groceries,2,900.00,760.00,1800.00,1520.00,280.00,Savannah Mart Ring Road Ibadan,Ibadan,,missing_channel
+TXN-15963,2026-01-04,Rechargeable fan,Home & Electrical,1,18700.00,15336.80,18700.00,15336.80,3363.20,Savannah Mart Lekki Phase 1,Lagos,In-store,duplicate_row
+TXN-39822,2026-07-05,Baby wipes 72s,Baby & Child,-1,1940.00,1554.37,-1940.00,-1554.37,-385.63,Savannah Mart Wuse 2,Abuja,In-store,negative_quantity
+TXN-50780,2026-09-25,LED bulb 9 W,Home & Electrical,1,2080.00,1539.25,2080.00,1539.25,540.75,Savannah Mart Lekki Phase 1,Lagos,,missing_channel
+TXN-28855,2026-04-13,Dishwashing liquid 500 ml,Household Care,1,,1206.20,1480.00,1206.20,273.80,Savannah Mart Ikeja Galleria,Lagos,Online,missing_unit_price
+TXN-28062,2019-06-01,Tomato paste 400 g,Staples,1,1770.00,1507.14,1770.00,1507.14,262.86,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,date_out_of_period
+TXN-37901,2026-06-20,Kerosene 5 L,Household Care,-3,7850.00,7163.64,-23550.00,-21490.92,-2059.08,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,negative_quantity
+TXN-53280,2026-10-12,LED bulb 9 W,Home & Electrical,1,2100.00,1553.10,2100.00,1553.10,546.90,Savannah Mart Ring Road Ibadan,Ibadan,,missing_channel
+TXN-11209,2025-12-07,Bottled water 75 cl,Beverages,3,350.00,280.00,1050.00,840.00,210.00,Savannah Mart GRA Port Harcourt,Port Harcourt,,missing_channel
+TXN-22522,2026-02-25,Bleach 1 L,Household Care,5,1180.00,964.60,5900.00,4823.00,1077.00,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-21185,2026-02-15,Extension socket 6-way,Home & Electrical,-3,4580.00,3556.22,-13740.00,-10668.66,-3071.34,Savannah Mart Ikeja Galleria,Lagos,In-store,negative_quantity
+TXN-47243,2026-09-01,Toothpaste 140 g,Personal Care,1,1780.00,1421.79,1780.00,1421.79,358.21,Savannah Mart Ikeja Galleria,Lagos,WhatsApp,duplicate_row
+TXN-26173,2026-03-24,Biscuit pack 200 g,Groceries,1,0.00,1012.70,0.00,1012.70,237.30,Savannah Mart GRA Port Harcourt,Port Harcourt,In-store,zero_unit_price
+TXN-28553,2026-04-11,Razor blade 5s,Personal Care,1,420.00,320.04,420.00,320.04,99.96,Savannah Mart Lekki Phase 1,Lagos,Online,duplicate_row
+TXN-41501,2026-07-18,Plastic bucket 20 L,Home & Electrical,1,2560.00,1956.12,2560.00,1956.12,603.88,,Lagos,Online,missing_location
+TXN-51880,31/02/2026,Rechargeable fan,Home & Electrical,1,20450.00,16624.75,20450.00,16624.75,3825.25,Savannah Mart GRA Port Harcourt,Port Harcourt,WhatsApp,unparseable_date
+TXN-54773,2026-10-23,Rechargeable fan,Home & Electrical,1,20450.00,16624.75,20450.00,16624.75,3825.25,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-37205,2026-06-15,Detergent powder 1 kg,Household Care,-1,2530.00,2097.90,-2530.00,-2097.90,-432.10,Savannah Mart Wuse 2,Abuja,In-store,negative_quantity
+TXN-45728,2026-08-20,,Baby & Child,1,10250.00,8458.75,10250.00,8458.75,1791.25,Savannah Mart Lekki Phase 1,Lagos,In-store,missing_product
+TXN-59679,2026-11-26,Garri (cassava flour) 5 kg,Staples,4,,3504.44,16080.00,14017.76,2062.24,Savannah Mart Wuse 2,Abuja,Online,missing_unit_price
+TXN-55814,2026-10-31,Plastic bucket 20 L,Home & Electrical,1,2620.00,2003.44,2620.00,2003.44,616.56,,Lagos,In-store,missing_location
+TXN-21996,2026-02-21,Baby wipes 72s,Baby & Child,1,1800.00,1457.16,1800.00,1457.16,342.84,Savannah Mart Wuse 2,Abuja,In-store,duplicate_row
+TXN-51186,2026-09-27,Ballpoint pen,Baby & Child,3,270.00,202.31,810.00,606.93,203.07,Savannah Mart Wuse 2,Abuja,,missing_channel
+TXN-53896,2026-10-17,Cooking salt 500 g,Staples,0,390.00,320.34,0.00,0.00,0.00,Savannah Mart Ikeja Galleria,Lagos,In-store,zero_quantity
+TXN-24872,2026-03-15,Groundnut oil 5 L,Staples,1,13300.00,11654.44,13300.00,11654.44,1645.56,Savannah Mart Ikeja Galleria,Lagos,,missing_channel
+TXN-56388,2026-11-04,Plastic bucket 20 L,Home & Electrical,1,2650.00,2019.47,2650.00,2019.47,630.53,Savannah Mart Ikeja Galleria,Lagos,,missing_channel
+TXN-46362,2026-08-24,,Home & Electrical,1,10150.00,7718.96,10150.00,7718.96,2431.04,Savannah Mart GRA Port Harcourt,Port Harcourt,Marketplace,missing_product
+TXN-51390,2026-09-29,Notebook A5 96-leaf,Baby & Child,1,760.00,601.63,760.00,601.63,158.37,,Lagos,In-store,missing_location
+TXN-41538,2026-07-18,Long-grain rice 5 kg,Staples,1,9100.00,8042.82,9100.00,8042.82,1057.18,Savannah Mart Wuse 2,Abuja,In-store,duplicate_row
+TXN-47899,2026-09-05,Notebook A5 96-leaf,Baby & Child,3,760.00,601.63,2280.00,1804.89,475.11,Savannah Mart Wuse 2,Abuja,Phone delivery,duplicate_row
+TXN-57829,2026-11-14,Honey beans 2 kg,Staples,4,0.00,3827.87,0.00,15311.48,2408.52,Savannah Mart Ikeja Galleria,Lagos,In-store,zero_unit_price
+TXN-26439,2026-03-27,Bleach 1 L,Household Care,5,1200.00,977.14,6000.00,4885.70,1114.30,Savannah Mart Ikeja Galleria,Lagos,In-store,duplicate_row
+TXN-16881,2026-01-11,Semovita 2 kg,Staples,1,4690.00,4118.85,4690.00,4118.85,571.15,Savannah Mart Wuse 2,Abuja,In-store,duplicate_row
+TXN-30376,2026-04-24,Bottled water 75 cl,Beverages,1,360.00,290.22,360.00,290.22,69.78,Savannah Mart Ring Road Ibadan,Ibadan,Online,duplicate_row
+TXN-55270,2026-10-26,Baby diaper pack,Baby & Child,1,10650.00,8731.59,10650.00,8731.59,1918.41,,Ibadan,WhatsApp,missing_location
+TXN-46365,2026-08-24,Matchbox 20s,Household Care,2,,429.72,1080.00,859.44,220.56,Savannah Mart GRA Port Harcourt,Port Harcourt,Online,missing_unit_price
+TXN-31327,2026-05-02,Detergent powder 1 kg,Household Care,1,2490.00,2068.94,2490.00,2068.94,421.06,,Lagos,In-store,missing_location
