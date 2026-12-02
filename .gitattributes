@@ -8,4 +8,4 @@
 *.xlsx binary
 *.xls binary
 *.pdf binary
-*.csv text eol=lf
+*.csv -text
