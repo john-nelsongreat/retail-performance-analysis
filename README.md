@@ -222,7 +222,11 @@ against a recomputation from `data/cleaned_transactions.csv` by
 ## Testing and verified results
 
 Three independent layers, all green at the committed bytes. The exact logs are in
-`evidence/`; the totals below are quoted from them.
+`evidence/`; the totals below are quoted from them. `evidence/` keeps every run
+that was published rather than only the last one, so the two 2026-12-02 logs record
+the 20-check reconciler before it was hardened. The 21 totals below come from
+`workbook-reconciliation-2026-12-04T091514Z.md`, which graded the workbook that is
+in this repository now.
 
 **1. The cleaner is graded against ground truth it cannot see — 30 of 30 PASS.**
 `tools/make_dataset.py` writes `evidence/oracle_clean.csv` (50,342 rows) and a
