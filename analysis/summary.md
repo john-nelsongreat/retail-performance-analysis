@@ -70,16 +70,18 @@ workbook is graded against.
 | Phone delivery | 16,921,800.00 | 4.97 | 2,618,270.23 | 15.47 | 6,563.93 | 1.83 |
 | Marketplace | 13,536,950.00 | 3.97 | 2,113,373.28 | 15.61 | 6,626.02 | 1.80 |
 
-## Growth: price or volume?
+## Movement: price or volume?
 
-Every month's units re-priced at the opening median price for that product:
+Every month's units re-priced at the opening median price for that product.
+Each effect is shown against the opening month's revenue, since the two
+effects run in opposite directions and the net is smaller than either.
 
 ```
 revenue 2025-12                NGN    34,520,900.00
 revenue 2026-11                NGN    32,217,387.25
-total growth                       NGN    -2,303,512.75
-  of which price movement          NGN     5,367,387.25  (-233.0%)
-  of which volume and mix          NGN    -7,670,900.00
+net change                         NGN    -2,303,512.75  (-6.7% of opening)
+  of which price movement          NGN     5,367,387.25  (+15.5% of opening)
+  of which volume and mix          NGN    -7,670,900.00  (-22.2% of opening)
 ```
 
 ## Channel shift

@@ -7,9 +7,13 @@ from the workbook it describes. Nothing here is typed by hand.
 Usage:  python tools/write_docs.py
 Writes: README.md, docs/methodology.md, docs/data-dictionary.md, docs/case-study.md
 """
+import glob
 import json
 import os
+import re
 import sys
+
+from openpyxl import load_workbook
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(HERE, "docs")
@@ -18,6 +22,36 @@ DOCS = os.path.join(HERE, "docs")
 def load(name):
     with open(os.path.join(HERE, "evidence", name), encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def workbook_facts():
+    """Count what the deliverable holds, so the prose cannot drift from it."""
+    wb = load_workbook(os.path.join(HERE, "workbook",
+                                    "savannah-mart-performance-2026.xlsx"))
+    kp = wb["KPIs"]
+    rows = [r for r in range(5, kp.max_row + 1)
+            if isinstance(kp.cell(row=r, column=1).value, str)
+            and isinstance(kp.cell(row=r, column=4).value, (int, float))]
+    live = sum(1 for r in rows
+               if isinstance(kp.cell(row=r, column=3).value, str)
+               and kp.cell(row=r, column=3).value.startswith("="))
+    charts = sum(len(getattr(ws, "_charts", [])) for ws in wb.worksheets)
+    return len(rows), live, charts, len(wb.sheetnames)
+
+
+def reconciliation_facts():
+    """Take the check totals from the newest reconciliation log, not from memory."""
+    files = sorted(glob.glob(os.path.join(HERE, "evidence",
+                                          "workbook-reconciliation-*.md")))
+    if not files:
+        raise SystemExit("no evidence/workbook-reconciliation-*.md to quote; "
+                         "run tools/reconcile_workbook.py first")
+    with open(files[-1], encoding="utf-8") as fh:
+        text = fh.read()
+    score = re.search(r"^SCORE (\d+)/(\d+)", text, re.M)
+    if not score:
+        raise SystemExit("%s prints no SCORE line" % files[-1])
+    return files[-1], int(score.group(1)), int(score.group(2))
 
 
 def n0(v):
@@ -57,6 +91,8 @@ def main():
     worst_month = min(months, key=lambda x: x["revenue"])
     conc = a.get("concentration", {})
     top5_share = conc.get("top_5_revenue_share_pct")
+    kpi_n, kpi_live, chart_n, sheet_n = workbook_facts()
+    recon_file, recon_pass, recon_total = reconciliation_facts()
 
     os.makedirs(DOCS, exist_ok=True)
 
@@ -82,7 +118,7 @@ and none of the findings describe a real business.
 | `evidence/oracle_clean.csv` | Ground truth written by the generator, never read by the cleaner |
 | `evidence/analysis.json` | Every figure the analysis reports |
 | `analysis/summary.md` | The analysis written out as text |
-| `workbook/savannah-mart-performance-2026.xlsx` | **The deliverable**: 14 sheets, live formulas, 13 charts |
+| `workbook/savannah-mart-performance-2026.xlsx` | **The deliverable**: {sheets} sheets, live formulas, {charts} charts |
 | `workbook/recalculated.xlsx` | The same workbook after LibreOffice evaluated every formula |
 | `evidence/workbook-reconciliation-*.md` | The reconciliation of the workbook against the CSV |
 | `shots/` | Screenshots of the workbook as a spreadsheet application renders it |
@@ -128,8 +164,10 @@ any point.
 | Largest channel | {topchan} ({topchanrev}, {topchanshare} of revenue) |
 | Best-selling line | {topprod} ({topprodrev}) |
 
-Every one of those figures is a live formula in the workbook and is checked
-against a recomputation from `data/cleaned_transactions.csv` by
+The money totals above are live formulas on the KPI sheet; each largest and
+best-selling figure is a live SUMIFS over its own grid, while the choice of which
+row is largest is made by the analysis and printed as text. Every one of them is
+checked against a recomputation from `data/cleaned_transactions.csv` by
 `tools/reconcile_workbook.py`.
 
 ## Known limitations
@@ -159,7 +197,8 @@ against a recomputation from `data/cleaned_transactions.csv` by
            topout=top_out["location"], topoutrev=ngn0(top_out["revenue"]),
            topchan=top_chan["channel"], topchanrev=ngn0(top_chan["revenue"]),
            topchanshare=pct(top_chan["revenue"] / rev),
-           topprod=top_prod["product"], topprodrev=ngn0(top_prod["revenue"]))
+           topprod=top_prod["product"], topprodrev=ngn0(top_prod["revenue"]),
+           sheets=sheet_n, charts=chart_n)
     if top5_share is not None:
         readme = readme.replace(
             "| Best-selling line |",
@@ -241,9 +280,12 @@ quietly did nothing would show up as a mismatch rather than as a clean run.
 
 ## 7. KPI definition
 
-Sixteen indicators are defined on the workbook's KPI sheet, each with its
-definition, its live formula and the independently computed value beside it, and
-a difference column that must read zero. Revenue is quantity x unit price rounded
+{kpis} indicators are defined on the workbook's KPI sheet, each with its
+definition and the independently computed value beside it, and a difference
+column that must read zero. {kpi_live} of them are live formulas in column C;
+the rest are counts of distinct values or single recorded facts, which the
+analysis states and the workbook prints rather than recomputes, and the sheet
+says so in its own footnote. Revenue is quantity x unit price rounded
 per line; gross profit is revenue less cost of sales; margin is profit divided by
 revenue; average transaction value is revenue divided by transaction count.
 
@@ -310,7 +352,8 @@ follows from and the scale of the opportunity in naira.
   them on open. `workbook/recalculated.xlsx` is the LibreOffice-calculated copy
   that the reconciliation and the screenshots use.
 """.format(raw=s["raw_rows"], srcsha=s["source_sha16"], rej=s["rejected_rows"], reasons=reasons,
-           repairs=repairs, vocab=vocab, rev=ngn(rev), cost=ngn(cost),
+           repairs=repairs, vocab=vocab, kpis=kpi_n, kpi_live=kpi_live,
+           rev=ngn(rev), cost=ngn(cost),
            prof=ngn(prof), margin=pct(margin), rows=rows,
            best=best_month["label"], bestrev=ngn0(best_month["revenue"]),
            worst=worst_month["label"], worstrev=ngn0(worst_month["revenue"]),
@@ -414,8 +457,9 @@ Fifteen steps, from raw inspection through to recommendations
    LibreOffice-calculated workbook against a third recomputation straight from
    the CSV, grid by grid and chart by chart. All three agree to the kobo.
 
-The result of that third check is in `evidence/`: 20 checks, 20 passing, covering
-{rows:,} transaction rows, 5 summary grids, 16 KPIs and 13 charts.
+The result of that third check is in `evidence/`: {checks} checks, {checks_passing}
+passing, covering {rows:,} transaction rows, 5 summary grids, {kpis} KPI rows and
+{charts} charts.
 
 ## What the data said
 
@@ -452,6 +496,8 @@ cleaned datasets, the refusal log, the methodology, the data dictionary, this
 case study, and screenshots of the workbook as rendered by a spreadsheet
 application (`shots/`).
 """.format(outlets=len(a["outlets"]), prods=len(a["products"]),
+           checks=recon_total, checks_passing=recon_pass,
+           kpis=kpi_n, charts=chart_n,
            chans=len(a["channels"]), raw=s["raw_rows"],
            rawrev=ngn(s["raw_revenue_as_stored"]), rej=s["rejected_rows"],
            rep=sum(s["repairs"].values()), cleanrev=ngn(s["cleaned_revenue"]),

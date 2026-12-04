@@ -40,8 +40,9 @@ Fifteen steps, from raw inspection through to recommendations
    LibreOffice-calculated workbook against a third recomputation straight from
    the CSV, grid by grid and chart by chart. All three agree to the kobo.
 
-The result of that third check is in `evidence/`: 20 checks, 20 passing, covering
-50,140 transaction rows, 5 summary grids, 16 KPIs and 13 charts.
+The result of that third check is in `evidence/`: 21 checks, 21
+passing, covering 50,140 transaction rows, 5 summary grids, 20 KPI rows and
+13 charts.
 
 ## What the data said
 
@@ -76,5 +77,4 @@ limitations written down instead of hidden.
 The workbook (`workbook/savannah-mart-performance-2026.xlsx`), the raw and
 cleaned datasets, the refusal log, the methodology, the data dictionary, this
 case study, and screenshots of the workbook as rendered by a spreadsheet
-application. The curated set is published under `docs/images/`; `tools/shots_workbook.py`
-regenerates the full set into `shots/` locally, and that directory is not committed.
+application (`shots/`).

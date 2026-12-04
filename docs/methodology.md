@@ -87,9 +87,12 @@ quietly did nothing would show up as a mismatch rather than as a clean run.
 
 ## 7. KPI definition
 
-Sixteen indicators are defined on the workbook's KPI sheet, each with its
-definition, its live formula and the independently computed value beside it, and
-a difference column that must read zero. Revenue is quantity x unit price rounded
+20 indicators are defined on the workbook's KPI sheet, each with its
+definition and the independently computed value beside it, and a difference
+column that must read zero. 10 of them are live formulas in column C;
+the rest are counts of distinct values or single recorded facts, which the
+analysis states and the workbook prints rather than recomputes, and the sheet
+says so in its own footnote. Revenue is quantity x unit price rounded
 per line; gross profit is revenue less cost of sales; margin is profit divided by
 revenue; average transaction value is revenue divided by transaction count.
 

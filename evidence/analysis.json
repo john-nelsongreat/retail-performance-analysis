@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-02T00:52:54Z",
+  "generated_at": "2026-12-04T09:05:19Z",
   "source": "data/cleaned_transactions.csv",
   "source_sha16": "cc89005f971e5ab5",
   "period_start": "2025-12-01",
@@ -1149,7 +1149,9 @@
   "total_growth": -2303512.75,
   "price_effect": 5367387.25,
   "volume_and_mix_effect": -7670900.0,
-  "price_effect_share_pct": -233.0
+  "price_effect_pct_of_opening": 15.5,
+  "volume_and_mix_pct_of_opening": -22.2,
+  "net_change_pct_of_opening": -6.7
  },
  "price_movement": [
   {

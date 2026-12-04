@@ -6,7 +6,7 @@ Python, and then compares those figures with the values LibreOffice calculated
 inside workbook/recalculated.xlsx. A figure that only agrees with the file that
 produced it proves nothing; this is the third party.
 
-Three things are graded:
+Five things are graded:
 
 1. Transaction level. The per-row formulas in the Transactions sheet (revenue,
    cost, profit, margin, month) and their column sums against the CSV.
@@ -14,11 +14,16 @@ Three things are graded:
    address, so moving a grid does not silently turn a check into a no-op. A label
    that appears in the CSV but is missing from its grid is a failure, and so is a
    grid row whose numbers disagree with the recomputation.
-3. Every chart. Its series are read out of the saved workbook and the referenced
+3. Every KPI row, censused from the sheet rather than sampled, and compared with
+   the independent figure beside it. A row whose workbook value is not a number is
+   a mismatch, not a row to skip.
+4. Every chart. Its series are read out of the saved workbook and the referenced
    range must land on the grid the chart claims to draw, on the column that holds
    the measure its title names. A chart pointing at an empty range, or at the
    wrong column, is the classic way a workbook ends up with a picture that does
    not match its data.
+5. The whole workbook for cells that failed to evaluate, because a failed cell is
+   invisible to a comparison that only reads numbers.
 
 Usage:  python tools/reconcile_workbook.py
 """
@@ -212,23 +217,27 @@ print()
 # --- 4. KPI sheet: the workbook's own value against the independent one ------
 
 kp = wb["KPIs"]
-pairs = 0
+# The population is every indicator row, taken from the sheet: a name in column A
+# and a number in the independent column D. Rows are not skipped for holding
+# something other than a number in C - that is the finding, not a reason to drop
+# the row and quietly compare a smaller set.
+rows = [r for r in range(5, kp.max_row + 1)
+        if isinstance(kp.cell(row=r, column=1).value, str)
+        and isinstance(kp.cell(row=r, column=4).value, (int, float))]
+INDICATORS = len(rows)
 bad = []
-for r in range(5, kp.max_row + 1):
+for r in rows:
     name = kp.cell(row=r, column=1).value
     live_v = kp.cell(row=r, column=3).value
     indep = kp.cell(row=r, column=4).value
-    if not isinstance(name, str) or live_v is None or indep is None:
-        continue
-    if not isinstance(live_v, (int, float)) or not isinstance(indep, (int, float)):
-        continue
-    pairs += 1
-    if not close(live_v, indep, max(TOL, abs(indep) * 0.0005)):
+    if isinstance(live_v, bool) or not isinstance(live_v, (int, float)):
+        bad.append("%s r%d: workbook value is %r, not a number" % (name, r, live_v))
+    elif not close(live_v, indep, max(TOL, abs(indep) * 0.0005)):
         bad.append("%s: workbook=%s independent=%s" % (name, live_v, indep))
-check("every KPI's live formula equals the independently computed value",
-      pairs >= 15 and not bad,
-      "indicators compared=%d mismatches=%d%s"
-      % (pairs, len(bad), (" -> " + "; ".join(bad[:4])) if bad else ""))
+check("every KPI row's workbook value equals the independently computed value",
+      INDICATORS == 20 and not bad,
+      "indicators compared=%d want=20 mismatches=%d%s"
+      % (INDICATORS, len(bad), (" -> " + "; ".join(bad[:4])) if bad else ""))
 print()
 
 # --- 5. charts point at the grids they claim ---------------------------------
@@ -327,6 +336,28 @@ for ws in wbf.worksheets:
             refs.append(f.f if f is not None else "?")
         print("  chart on %-14s %-42s %s" % (ws.title, chart_title(ch)[:42],
                                              ", ".join(refs)))
+print()
+
+# --- 6. nothing evaluated to an error anywhere --------------------------------
+
+# A cell that fails to evaluate is a number the reader is not shown, and the
+# checks above can pass around it: a #NAME? in a comparison column is simply not
+# a number, so it leaves the denominator instead of entering the verdict. This
+# census takes the whole workbook, so a documentation cell that openpyxl turned
+# into a live formula, or a reference built with the wrong row, cannot hide.
+
+ERROR_TOKEN = re.compile(r"^#(NAME\?|REF!|VALUE!|DIV/0!|N/A|NULL!|NUM!)$|^Err:")
+errors = []
+for ws in wb.worksheets:
+    for row in ws.iter_rows():
+        for cell in row:
+            if isinstance(cell.value, str) and ERROR_TOKEN.match(cell.value):
+                errors.append("%s!%s=%s" % (ws.title, cell.coordinate, cell.value))
+check("no cell in the recalculated workbook evaluated to an error",
+      not errors,
+      "sheets=%d error cells=%d%s"
+      % (len(wb.sheetnames), len(errors),
+         (" -> " + "; ".join(errors[:8])) if errors else ""))
 print()
 
 # --- verdict -----------------------------------------------------------------

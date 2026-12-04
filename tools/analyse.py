@@ -171,10 +171,19 @@ def analyse(rows: list[dict]) -> dict:
         "total_growth": money(by_month[last]["revenue"] - by_month[first]["revenue"]),
         "price_effect": money(by_month[last]["revenue"] - baseline_by_month[last]),
         "volume_and_mix_effect": money(baseline_by_month[last] - baseline_by_month[first]),
-        "price_effect_share_pct": round(
+        # Each effect against the opening month's revenue. Dividing the price
+        # effect by the net change instead printed -233% for a component that
+        # added money, because the two effects are opposite in sign and the net
+        # is smaller than either of them.
+        "price_effect_pct_of_opening": round(
             (by_month[last]["revenue"] - baseline_by_month[last])
-            / (by_month[last]["revenue"] - by_month[first]["revenue"]) * 100, 1)
-            if by_month[last]["revenue"] != by_month[first]["revenue"] else 0.0,
+            / by_month[first]["revenue"] * 100, 1),
+        "volume_and_mix_pct_of_opening": round(
+            (baseline_by_month[last] - baseline_by_month[first])
+            / by_month[first]["revenue"] * 100, 1),
+        "net_change_pct_of_opening": round(
+            (by_month[last]["revenue"] - by_month[first]["revenue"])
+            / by_month[first]["revenue"] * 100, 1),
     }
 
     # --- price movement on the biggest lines ---------------------------------
@@ -389,17 +398,21 @@ def markdown(a: dict) -> list[str]:
                      f"{c['avg_items']:.2f} |")
     lines.append("")
     d = a["decomposition"]
-    lines.append("## Growth: price or volume?")
+    lines.append("## Movement: price or volume?")
     lines.append("")
-    lines.append(f"Every month's units re-priced at the opening median price for that product:")
+    lines.append("Every month's units re-priced at the opening median price for that product.")
+    lines.append("Each effect is shown against the opening month's revenue, since the two")
+    lines.append("effects run in opposite directions and the net is smaller than either.")
     lines.append("")
     lines.append("```")
     lines.append(f"revenue {d['first_month']}                NGN {d['actual_revenue_first']:>16,.2f}")
     lines.append(f"revenue {d['last_month']}                NGN {d['actual_revenue_last']:>16,.2f}")
-    lines.append(f"total growth                       NGN {d['total_growth']:>16,.2f}")
+    lines.append(f"net change                         NGN {d['total_growth']:>16,.2f}"
+                 f"  ({d['net_change_pct_of_opening']:+.1f}% of opening)")
     lines.append(f"  of which price movement          NGN {d['price_effect']:>16,.2f}"
-                 f"  ({d['price_effect_share_pct']:.1f}%)")
-    lines.append(f"  of which volume and mix          NGN {d['volume_and_mix_effect']:>16,.2f}")
+                 f"  ({d['price_effect_pct_of_opening']:+.1f}% of opening)")
+    lines.append(f"  of which volume and mix          NGN {d['volume_and_mix_effect']:>16,.2f}"
+                 f"  ({d['volume_and_mix_pct_of_opening']:+.1f}% of opening)")
     lines.append("```")
     lines.append("")
     lines.append("## Channel shift")

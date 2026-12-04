@@ -32,11 +32,14 @@ number.
 
 ### KPI layer
 
-![KPI sheet: sixteen indicators, each shown beside the independently computed value from the Python analysis](docs/images/workbook-kpis.png)
+![KPI sheet: twenty indicators, each shown beside the independently computed value from the Python analysis](docs/images/workbook-kpis.png)
 
-Sixteen indicators, each defined once on this sheet and computed live. The last
-column is the value the independent Python analysis produced from the same rows,
-so a formula that drifts is visible without opening another file.
+Twenty indicators, each defined once on this sheet. The money, margin and share
+rows are live formulas over the transaction grid; the counts of distinct values
+and the single recorded facts are carried from the analysis, which the sheet's own
+footnote says. The last column is the value the independent Python analysis
+produced from the same rows, so a figure that drifts is visible without opening
+another file.
 
 ### Time trend
 
@@ -101,7 +104,7 @@ uplift, it says what is at stake instead of claiming a gain.
 | `evidence/cleaning-log.md` | The cleaning run, narrated |
 | `evidence/cleaning-verification.md` | The 30 checks the cleaner is graded against |
 | `evidence/analysis.json` | Every figure the analysis reports |
-| `evidence/workbook-reconciliation-*.md` | The 20 checks that grade the workbook against the CSV |
+| `evidence/workbook-reconciliation-*.md` | The 21 checks that grade the workbook against the CSV |
 | `analysis/summary.md` | The analysis written out as text |
 | `docs/methodology.md` | The 15-step workflow, step by step |
 | `docs/data-dictionary.md` | Every field: type, rule, nulls, how it was derived |
@@ -150,10 +153,14 @@ python tools/verify_cleaning.py     # cleaner graded against the ground truth (3
 python tools/analyse.py             # evidence/analysis.json + analysis/summary.md
 python tools/build_workbook.py      # the workbook: formulas, formats, 13 charts
 python tools/recalc_workbook.py     # LibreOffice evaluates every formula
-python tools/reconcile_workbook.py  # workbook graded against the CSV (20 checks)
+python tools/reconcile_workbook.py  # workbook graded against the CSV (21 checks)
 python tools/shots_workbook.py      # PDF export, then the screenshots
-python tools/write_docs.py          # methodology, data dictionary, case study, this summary
+python tools/write_docs.py          # methodology, data dictionary, case study, README.md
 ```
+
+`tools/write_docs.py` regenerates the three `docs/` files and a generated
+`README.md`. The README in this repository is the hand-maintained landing page, so
+running that step here replaces it with the shorter generated summary.
 
 Each step reads only the files the step before it produced, so the pipeline is
 re-runnable from a clean checkout and every figure in the workbook has a traceable
@@ -204,7 +211,9 @@ the generator admits to planting.
 | Largest channel | In-store (₦226,842,589, 66.6% of revenue) |
 | Best-selling line | Baby formula 900 g (₦32,686,319) |
 
-Every one of those figures is a live formula in the workbook and is checked
+The money totals above are live formulas on the KPI sheet, and each largest and
+best-selling figure is a live SUMIFS over its own grid; the choice of which row is
+largest is made by the analysis and printed as text. Every one of them is checked
 against a recomputation from `data/cleaned_transactions.csv` by
 `tools/reconcile_workbook.py`.
 
@@ -227,14 +236,19 @@ The cleaner never reads the oracle. The rows that matter:
 - `G1 total revenue equals the ground truth summed over the same rows | cleaned NGN 340,633,736.13 vs oracle NGN 340,633,736.13`
 - `F1 every loss-making clearance line was retained | 18 of 18 present` — the analysis keeps the lines that lose money on purpose, because a cleaner that quietly deleted inconvenient truth would pass every other check
 
-**2. The workbook is graded against the CSV — 20 of 20 PASS, `RESULT: PASS`.**
+**2. The workbook is graded against the CSV — 21 of 21 PASS, `RESULT: PASS`.**
 `tools/reconcile_workbook.py` recalculates the workbook in LibreOffice and
 requires its own figures to equal a fresh computation from the cleaned file:
 
-- `every KPI's live formula equals the independently computed value | indicators compared=16 mismatches=0`
+- `every KPI row's workbook value equals the independently computed value | indicators compared=20 want=20 mismatches=0`
 - `every chart draws on real, populated cells inside its grid | charts=13 ranges checked=13 problems=0`
+- `no cell in the recalculated workbook evaluated to an error | sheets=14 error cells=0`
 - the row accounting, the refusal totals and the reconciliation formula on the
   *Data quality* sheet are evaluated, not eyeballed
+
+The third line exists because a cell that fails to evaluate is not a number, so a
+comparison that only reads numbers would drop it from the count instead of
+reporting it. The census takes every cell on every sheet.
 
 **3. The prose is generated from the evidence, not typed.** The findings and
 recommendation figures in the workbook and in `analysis/summary.md` are read out

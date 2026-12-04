@@ -37,6 +37,7 @@ from openpyxl import Workbook
 from openpyxl.chart import BarChart, LineChart, PieChart, Reference
 from openpyxl.chart.label import DataLabelList
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.worksheet.pagebreak import Break
 from openpyxl.utils import get_column_letter
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -266,9 +267,9 @@ def build_kpis(wb: Workbook, a: dict, last: int) -> None:
     ws = new_sheet(wb, "KPIs")
     widths(ws, {"A": 34, "B": 58, "C": 18, "D": 18, "E": 12})
     page_title(ws, "Key performance indicators",
-               "Every indicator is defined once, computed live from the "
-               "Transactions sheet, and shown beside the figure the independent "
-               "Python analysis produced from the same rows.", 5)
+               "Every indicator is defined once and shown beside the figure the "
+               "independent Python analysis produced. Money and share indicators "
+               "compute live; count-style ones carry the analysis figure.", 5)
     t = a["totals"]
     rev, prof, cost = rng(COL["revenue"], last), rng(COL["profit"], last), rng(COL["cost"], last)
     qty, mon = rng(COL["quantity"], last), rng(COL["month"], last)
@@ -298,20 +299,19 @@ def build_kpis(wb: Workbook, a: dict, last: int) -> None:
          "=IF(COUNTA(%s)=0,0,SUM(%s)/COUNTA(%s))"
          % (rng(COL["transaction_id"], last), qty, rng(COL["transaction_id"], last)),
          t["avg_items"], '0.00'),
-        ("Trading days", "Distinct transaction dates in the period.",
-         "=SUMPRODUCT((%s<>"")/COUNTIF(%s,%s&\"\"))" % (dat, dat, dat), t["sales_days"], INT),
+        ("Trading days", "Distinct transaction dates in the period. Counted by "
+                         "the analysis.", None,
+         t["sales_days"], INT),
         ("Transactions per trading day", "Transactions divided by trading days.",
          None, t["transactions_per_trading_day"], '0.0'),
-        ("Distinct products sold", "Count of products with at least one line.",
-         "=SUMPRODUCT((%s<>"")/COUNTIF(%s,%s&\"\"))" % (rng(COL["product"], last),
-                                                       rng(COL["product"], last),
-                                                       rng(COL["product"], last)),
+        ("Distinct products sold", "Count of products with at least one line. "
+                                   "Counted by the analysis.", None,
          t["distinct_products"], INT),
         ("Outlets trading", "Distinct outlet names in the cleaned data.", None,
          t["distinct_outlets"], INT),
         ("Cities", "Distinct cities in the cleaned data.", None, t["distinct_cities"], INT),
-        ("Months covered", "Distinct year-month values in the period.",
-         "=SUMPRODUCT((%s<>"")/COUNTIF(%s,%s&\"\"))" % (mon, mon, mon), len(a["monthly"]), INT),
+        ("Months covered", "Distinct year-month values in the period. Counted by "
+                           "the analysis.", None, len(a["monthly"]), INT),
         ("Best month", "Highest revenue month: %s." % a["best_month"]["month"], None,
          a["best_month"]["revenue"], MONEY),
         ("Weakest month", "Lowest revenue month: %s." % a["worst_month"]["month"], None,
@@ -329,7 +329,8 @@ def build_kpis(wb: Workbook, a: dict, last: int) -> None:
          sum(c["revenue"] for c in a["channels"]
              if c["channel"] in ("Online", "WhatsApp", "Marketplace")) / t["revenue"], PCT),
         ("Largest outlet share", "%s as a share of total revenue." % a["outlets"][0]["location"],
-         "=IF(SUM(%s)=0,0,SUMIFS(%s,%s,$B$%d)/SUM(%s))" % (rev, rev, loc, 0, rev),
+         "=IF(SUM(%s)=0,0,SUMIFS(%s,%s,\"%s\")/SUM(%s))"
+         % (rev, rev, loc, a["outlets"][0]["location"], rev),
          a["outlets"][0]["revenue_share_pct"] / 100, PCT),
     ]
 
@@ -399,7 +400,7 @@ def summary_grid(ws, row: int, headers: list[str], entries: list[list],
 
 def monthly_sheet(wb: Workbook, a: dict, last: int) -> None:
     ws = new_sheet(wb, "Monthly trend")
-    widths(ws, {"A": 12, "B": 16, "C": 16, "D": 14, "E": 12, "F": 11, "G": 14, "H": 16})
+    widths(ws, {"A": 12, "B": 16, "C": 16, "D": 14, "E": 12, "F": 11, "G": 14, "H": 27})
     page_title(ws, "Revenue and profit by month",
                "Twelve months of trading, %s to %s. Every figure is a SUMIFS over "
                "the Transactions sheet keyed on the month column, which is itself "
@@ -470,17 +471,19 @@ def monthly_sheet(wb: Workbook, a: dict, last: int) -> None:
                         "in tools/analyse.py and reproduced here so the price "
                         "versus volume split on the Findings sheet can be "
                         "checked against the same numbers.")
-    row = note(ws, row, "Actual revenue grew from %s in %s to %s in %s. Holding "
+    row = note(ws, row, "Actual revenue fell from %s in %s to %s in %s. Holding "
                         "every product at its opening price, the same baskets "
-                        "would have produced %s in %s, so %s of the growth is "
-                        "price and the rest is volume and mix."
+                        "would have produced %s in %s, so prices added %s while "
+                        "volume and mix subtracted %s — the decline is "
+                        "volume-led, partly hidden by higher prices."
                % (ngn0(a["decomposition"]["actual_revenue_first"]),
                   a["decomposition"]["first_month"],
                   ngn0(a["decomposition"]["actual_revenue_last"]),
                   a["decomposition"]["last_month"],
                   ngn0(a["decomposition"]["at_opening_prices_last"]),
                   a["decomposition"]["last_month"],
-                  ngn0(a["decomposition"]["price_effect"])))
+                  ngn0(a["decomposition"]["price_effect"]),
+                  ngn0(abs(a["decomposition"]["volume_and_mix_effect"]))))
 
     chart = LineChart()
     chart.title = "Revenue and gross profit by month"
@@ -522,7 +525,7 @@ def monthly_sheet(wb: Workbook, a: dict, last: int) -> None:
 
 def category_sheet(wb: Workbook, a: dict, last: int) -> None:
     ws = new_sheet(wb, "Category")
-    widths(ws, {"A": 22, "B": 16, "C": 15, "D": 12, "E": 11, "F": 13, "G": 11, "H": 12})
+    widths(ws, {"A": 22, "B": 16, "C": 15, "D": 12, "E": 11, "F": 13, "G": 15, "H": 20})
     page_title(ws, "Product category performance",
                "Seven categories, ranked by revenue. The share column is a "
                "formula over the same SUMIFS, so the ranking and the percentage "
@@ -576,9 +579,6 @@ def category_sheet(wb: Workbook, a: dict, last: int) -> None:
     chart.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last_row))
     chart.series[0].graphicalProperties.solidFill = INK
     chart.legend = None
-    chart.dataLabels = DataLabelList()
-    chart.dataLabels.showVal = True
-    chart.dataLabels.numFmt = '#,##0'
     ws.add_chart(chart, "A%d" % row)
 
     margin_chart = BarChart()
@@ -592,7 +592,8 @@ def category_sheet(wb: Workbook, a: dict, last: int) -> None:
     margin_chart.set_categories(Reference(ws, min_col=1, min_row=first, max_row=last_row))
     margin_chart.series[0].graphicalProperties.solidFill = GOLD
     margin_chart.legend = None
-    ws.add_chart(margin_chart, "A%d" % (row + 21))
+    ws.add_chart(margin_chart, "A%d" % (row + 23))
+    ws.row_breaks.append(Break(id=row + 22))
 
     row += 43
     # --- the pivot-equivalent grid -------------------------------------------
@@ -638,7 +639,12 @@ def category_sheet(wb: Workbook, a: dict, last: int) -> None:
         cell.alignment = RIGHT
         cell.border = Border(top=Side(style="double", color=INK))
     for j in range(len(months) + 1):
-        ws.column_dimensions[get_column_letter(2 + j)].width = 13
+        # The grid would reset every month column to 13, but G and H also host
+        # the main table above, whose headers ("Transactions", "Share of
+        # revenue") need the wider columns set at the top of this function.
+        letter = get_column_letter(2 + j)
+        if letter not in ("G", "H"):
+            ws.column_dimensions[letter].width = 13
     ws.print_area = "A1:%s%d" % (get_column_letter(2 + len(months)), row + 2)
     ws.page_setup.orientation = "landscape"
     ws.sheet_properties.pageSetUpPr.fitToPage = True
@@ -647,7 +653,7 @@ def category_sheet(wb: Workbook, a: dict, last: int) -> None:
 
 def location_sheet(wb: Workbook, a: dict, last: int) -> None:
     ws = new_sheet(wb, "Location")
-    widths(ws, {"A": 32, "B": 16, "C": 15, "D": 12, "E": 11, "F": 13, "G": 12, "H": 13})
+    widths(ws, {"A": 32, "B": 16, "C": 15, "D": 12, "E": 11, "F": 13, "G": 17, "H": 20})
     page_title(ws, "Outlet and city performance",
                "Five outlets in four cities (two of the five trade in Lagos). The outlet table and the city "
                "table are separate SUMIFS over the same rows, and the city totals "
@@ -724,9 +730,6 @@ def location_sheet(wb: Workbook, a: dict, last: int) -> None:
     chart.set_categories(Reference(ws, min_col=1, min_row=first, max_row=outlet_last))
     chart.series[0].graphicalProperties.solidFill = INK
     chart.legend = None
-    chart.dataLabels = DataLabelList()
-    chart.dataLabels.showVal = True
-    chart.dataLabels.numFmt = '#,##0'
     ws.add_chart(chart, "A%d" % (row + 1))
 
     margin = BarChart()
@@ -754,7 +757,7 @@ def location_sheet(wb: Workbook, a: dict, last: int) -> None:
 
 def channel_sheet(wb: Workbook, a: dict, last: int) -> None:
     ws = new_sheet(wb, "Channel")
-    widths(ws, {"A": 18, "B": 16, "C": 15, "D": 12, "E": 13, "F": 12, "G": 14, "H": 14})
+    widths(ws, {"A": 18, "B": 18, "C": 16, "D": 19, "E": 17, "F": 19, "G": 17, "H": 16})
     page_title(ws, "Sales channel performance and the shift across the year",
                "Whole-period performance first, then the same channels split "
                "across the first and second six months. The split uses SUMIFS "
@@ -875,8 +878,8 @@ def split_date(month: str) -> list[str]:
 
 def product_sheet(wb: Workbook, a: dict, last: int) -> None:
     ws = new_sheet(wb, "Products")
-    widths(ws, {"A": 34, "B": 18, "C": 16, "D": 15, "E": 11, "F": 11, "G": 13,
-                "H": 12, "I": 14})
+    widths(ws, {"A": 34, "B": 18, "C": 16, "D": 15, "E": 11, "F": 11, "G": 15,
+                "H": 20, "I": 18})
     page_title(ws, "Product performance and concentration",
                "All %d lines that sold in the period, ranked by revenue, with a "
                "running cumulative share so the Pareto shape is a formula and not "
@@ -999,7 +1002,7 @@ def quality_sheet(wb: Workbook, a: dict, s: dict, last: int, rows: int) -> None:
         ws.cell(row=row, column=4).alignment = LEFT_TOP
         row += 1
     ws.cell(row=row, column=1, value="Check: raw = cleaned + refused").font = BODY_B
-    check = ws.cell(row=row, column=2, value="=IF(B5=B6+B7,\"reconciles\",\"DOES NOT RECONCILE\")")
+    check = ws.cell(row=row, column=2, value="=IF(B6=B7+B8,\"reconciles\",\"DOES NOT RECONCILE\")")
     check.font = Font(name=FONT, size=10, bold=True, color=INK)
     check.alignment = RIGHT
     row += 2
@@ -1252,6 +1255,10 @@ def dictionary_sheet(wb: Workbook, a: dict, s: dict) -> None:
     for i, (col, typ, formula, why) in enumerate(added):
         body_row(ws, row, [col, typ, formula, why], [None, None, None, None],
                  band=(i % 2 == 1), bold_first=True)
+        # These strings document formulas that live on other sheets. openpyxl
+        # treats a leading "=" as a formula to evaluate, so the cell is pushed
+        # back to text here; left alone it renders #NAME? instead of the example.
+        ws.cell(row=row, column=3).data_type = "s"
         ws.cell(row=row, column=4).alignment = LEFT_TOP
         ws.row_dimensions[row].height = 30
         row += 1
@@ -1445,17 +1452,17 @@ def findings_sheet(wb: Workbook, a: dict, s: dict) -> list[tuple[str, str]]:
     top10 = conc["top_10"]
 
     findings = [
-        ("The year closed %.1f%% above where it opened, and most of that movement "
-         "is price rather than volume. Revenue went from %s in %s to %s in %s. "
-         "Re-pricing the closing month's units at each product's opening price "
-         "gives %s, so %s of the %s increase is price and %s is volume and mix — "
-         "%.1f%% of the growth is customers paying more, not buying more."
-         % (dec["total_growth"] / dec["actual_revenue_first"] * 100,
+        ("The year closed %.1f%% below where it opened, and the movement is "
+         "volume, not price. Revenue went from %s in %s to %s in %s. Re-pricing "
+         "the closing month's units at each product's opening price gives %s, "
+         "so prices added %s while volume and mix removed %s — customers are "
+         "paying more, not buying more, and the reported decline understates "
+         "how much volume fell."
+         % (abs(dec["total_growth"]) / dec["actual_revenue_first"] * 100,
             ngn0(dec["actual_revenue_first"]), dec["first_month"],
             ngn0(dec["actual_revenue_last"]), dec["last_month"],
             ngn0(dec["at_opening_prices_last"]), ngn0(dec["price_effect"]),
-            ngn0(dec["total_growth"]), ngn0(dec["volume_and_mix_effect"]),
-            dec["price_effect_share_pct"]),
+            ngn0(abs(dec["volume_and_mix_effect"]))),
          "Monthly trend, column H"),
         ("Gross margin for the period is %.2f%%, on revenue of %s and gross profit "
          "of %s across %s transactions. Margin is thin enough that a one-point "
@@ -1504,8 +1511,8 @@ def findings_sheet(wb: Workbook, a: dict, s: dict) -> list[tuple[str, str]]:
         ("Digital channels moved %.2f percentage points over the year, from %.2f%% "
          "of revenue in the first half to %.2f%% in the second. In naira terms the "
          "second half digital take was %s against %s in the first. The channel "
-         "mix is shifting while the total grows, so the two effects are separate "
-         "and should not be reported as one."
+         "mix is shifting while total revenue trends down across the year, so "
+         "the two effects are separate and should not be reported as one."
          % (digital_move, fh["digital_share_pct"], sh["digital_share_pct"],
             ngn0(sum(v["revenue"] for k, v in sh["by_channel"].items()
                      if k in ("Online", "WhatsApp", "Marketplace"))),
@@ -1611,12 +1618,16 @@ def recommendations_sheet(wb: Workbook, a: dict, s: dict) -> None:
     top_outlet = a["outlets"][0]
 
     recs = [
-        ("Stop reporting growth without its price/volume split",
-         "Finding 1 shows %.1f%% of the year's revenue growth is price. A growth "
-         "number presented on its own tells the reader the business sold more, "
-         "which is not what happened. Report the two effects separately every "
-         "month, using the opening-price baseline already computed on the Monthly "
-         "trend sheet." % dec["price_effect_share_pct"],
+        ("Stop reporting revenue movement without its price/volume split",
+         "Finding 1 shows the year's revenue fell %.1f%%, and that the fall "
+         "would have been larger without higher prices: prices added %s while "
+         "volume and mix removed %s. A revenue number presented on its own "
+         "tells the reader nothing about whether the business sold more. Report "
+         "the two effects separately every month, using the opening-price "
+         "baseline already computed on the Monthly trend sheet."
+         % (abs(dec["total_growth"]) / dec["actual_revenue_first"] * 100,
+            ngn0(dec["price_effect"]),
+            ngn0(abs(dec["volume_and_mix_effect"]))),
          "Finding 1", "Reporting change"),
         ("Review the below-cost lines as a decision, not an error",
          "%d lines sold below cost for a loss of %s. Some clearance is correct — "
@@ -1766,13 +1777,13 @@ def dashboard(wb: Workbook, a: dict, last: int) -> None:
     rev, prof, cost = rng(COL["revenue"], last), rng(COL["profit"], last), rng(COL["cost"], last)
     qty, tid = rng(COL["quantity"], last), rng(COL["transaction_id"], last)
     tiles = [
-        ("Revenue", "=ROUND(SUM(%s),2)" % rev, MONEY, INK),
-        ("Gross profit", "=ROUND(SUM(%s),2)" % prof, MONEY, INK),
+        ("Revenue", "=ROUND(SUM(%s),2)" % rev, MONEY0, INK),
+        ("Gross profit", "=ROUND(SUM(%s),2)" % prof, MONEY0, INK),
         ("Gross margin", "=IF(SUM(%s)=0,0,SUM(%s)/SUM(%s))" % (rev, prof, rev), PCT, GOLD),
         ("Transactions", "=COUNTA(%s)" % tid, INT, INK),
         ("Units sold", "=SUM(%s)" % qty, INT, INK),
         ("Average basket", "=IF(COUNTA(%s)=0,0,SUM(%s)/COUNTA(%s))" % (tid, rev, tid),
-         MONEY, INK),
+         MONEY0, INK),
     ]
     row = 5
     for i, (label, formula, fmt, accent) in enumerate(tiles):
@@ -1795,11 +1806,12 @@ def dashboard(wb: Workbook, a: dict, last: int) -> None:
     row += 3
     ws.merge_cells(start_row=row, start_column=2, end_row=row, end_column=7)
     hl = ws.cell(row=row, column=2,
-                 value="The year closed %.1f%% above where it opened, and %.1f%% "
-                       "of that movement is price rather than volume."
-                 % (a["decomposition"]["total_growth"]
+                 value="Revenue closed %.1f%% below where it opened: prices "
+                       "added %s, volume and mix removed %s."
+                 % (abs(a["decomposition"]["total_growth"])
                     / a["decomposition"]["actual_revenue_first"] * 100,
-                    a["decomposition"]["price_effect_share_pct"]))
+                    ngn0(a["decomposition"]["price_effect"]),
+                    ngn0(abs(a["decomposition"]["volume_and_mix_effect"]))))
     hl.font = Font(name=FONT, size=12, bold=True, color=GOLD)
     hl.alignment = LEFT
     ws.row_dimensions[row].height = 22
@@ -1812,7 +1824,7 @@ def dashboard(wb: Workbook, a: dict, last: int) -> None:
     m_last = m_first + len(a["monthly"]) - 1
     line = LineChart()
     line.title = "Revenue by month"
-    line.height, line.width = 7.6, 15.0
+    line.height, line.width = 7.6, 12.2
     line.y_axis.numFmt = '#,##0'
     line.add_data(Reference(monthly, min_col=2, max_col=2, min_row=m_first - 1, max_row=m_last),
                   titles_from_data=True)
@@ -1828,7 +1840,7 @@ def dashboard(wb: Workbook, a: dict, last: int) -> None:
     bar = BarChart()
     bar.type = "bar"
     bar.title = "Revenue by category"
-    bar.height, bar.width = 7.6, 15.0
+    bar.height, bar.width = 7.6, 12.2
     bar.add_data(Reference(cats, min_col=2, max_col=2, min_row=c_first - 1, max_row=c_last),
                  titles_from_data=True)
     bar.set_categories(Reference(cats, min_col=1, min_row=c_first, max_row=c_last))
@@ -1836,13 +1848,13 @@ def dashboard(wb: Workbook, a: dict, last: int) -> None:
     bar.legend = None
     ws.add_chart(bar, "E%d" % row)
 
-    row += 16
+    row += 19
     chans = wb["Channel"]
     ch_first = 5
     ch_last = ch_first + len(a["channels"]) - 1
     pie = PieChart()
     pie.title = "Share of revenue by channel"
-    pie.height, pie.width = 7.6, 15.0
+    pie.height, pie.width = 7.6, 12.2
     pie.add_data(Reference(chans, min_col=2, max_col=2, min_row=ch_first - 1, max_row=ch_last),
                  titles_from_data=True)
     pie.set_categories(Reference(chans, min_col=1, min_row=ch_first, max_row=ch_last))
@@ -1856,7 +1868,7 @@ def dashboard(wb: Workbook, a: dict, last: int) -> None:
     outlet = BarChart()
     outlet.type = "bar"
     outlet.title = "Revenue by outlet"
-    outlet.height, outlet.width = 7.6, 15.0
+    outlet.height, outlet.width = 7.6, 12.2
     outlet.add_data(Reference(locs, min_col=2, max_col=2, min_row=l_first - 1, max_row=l_last),
                     titles_from_data=True)
     outlet.set_categories(Reference(locs, min_col=1, min_row=l_first, max_row=l_last))
@@ -1864,7 +1876,7 @@ def dashboard(wb: Workbook, a: dict, last: int) -> None:
     outlet.legend = None
     ws.add_chart(outlet, "E%d" % row)
 
-    row += 17
+    row += 20
     ws.merge_cells(start_row=row, start_column=2, end_row=row, end_column=7)
     disc = ws.cell(row=row, column=2,
                    value="Independent project. The data is synthetic, generated for "
@@ -1965,6 +1977,7 @@ def read_me(wb: Workbook, a: dict, s: dict, rows: int) -> None:
         hc = ws.cell(row=row, column=2, value=heading)
         hc.font = H1
         hc.alignment = LEFT_TOP
+        ws.merge_cells(start_row=row, start_column=2, end_row=row, end_column=3)
         ws.row_dimensions[row].height = 20
         row += 1
         tc = ws.cell(row=row, column=3, value=text)
@@ -1976,11 +1989,12 @@ def read_me(wb: Workbook, a: dict, s: dict, rows: int) -> None:
     row += 1
     hc = ws.cell(row=row, column=2, value="Sheet index")
     hc.font = H1
+    ws.merge_cells(start_row=row, start_column=2, end_row=row, end_column=3)
     row += 1
     index = [
         ("Dashboard", "The executive page: six live KPI tiles and four charts."),
-        ("KPIs", "Nineteen indicators, each defined, computed live and compared "
-                 "with the independent analysis."),
+        ("KPIs", "Nineteen indicators, each defined and compared with the "
+                 "independent analysis; the money and share ones compute live."),
         ("Transactions", "%s cleaned lines. Revenue, cost, profit, margin and "
                          "month are formulas; the last column carries the cleaned "
                          "revenue so the two can be compared row by row."
@@ -2057,6 +2071,12 @@ def main() -> int:
               "last wrote %s. Re-run tools/analyse.py."
               % (a["meta"]["source_sha16"], s["output_sha16"]), file=sys.stderr)
         return 4
+    if a["decomposition"]["total_growth"] >= 0:
+        print("REFUSED: the narrative on the Dashboard, Monthly trend, Findings "
+              "and Recommendations sheets is written for a declining year; the "
+              "analysis now shows growth. Re-word those sheets before building.",
+              file=sys.stderr)
+        return 5
 
     wb = Workbook()
     wb.remove(wb.active)
@@ -2092,7 +2112,7 @@ def main() -> int:
             continue
         ws.page_setup.orientation = "landscape"
         ws.page_setup.fitToWidth = 1
-        ws.page_setup.fitToHeight = 0
+        ws.page_setup.fitToHeight = 1 if ws.title in ("Dashboard", "Channel", "Location") else 0
         ws.sheet_properties.pageSetUpPr.fitToPage = True
         ws.print_area = ws.calculate_dimension()
 
